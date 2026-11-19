@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Java刷题">
+<meta name="format-detection" content="telephone=no">
+<title>Java 期末刷题</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f3f5f9;--card:#fff;--text:#161a20;--sub:#6b7280;--line:#e6e9f0;
+  --brand:#2f6bff;--brand2:#1d4ed8;--ok:#0f9d58;--okbg:#e9f8f0;--okline:#9fdcbd;
+  --bad:#e5484d;--badbg:#fdecec;--badline:#f3b6b8;--warn:#f59e0b;
+  --shadow:0 6px 18px rgba(23,43,77,.07);
+}
+html[data-theme="dark"]{
+  --bg:#0e1116;--card:#171b22;--text:#e9ecf1;--sub:#98a2b3;--line:#252b35;
+  --okbg:#0f2419;--badbg:#2a1618;--okline:#2c6b49;--badline:#7a3033;
+  --shadow:0 6px 18px rgba(0,0,0,.45);
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.wrap{padding:16px 14px 8px;max-width:720px;margin:0 auto}
+/* 头图 */
+.hd{background:linear-gradient(155deg,#4a84ff,#2258e6 52%,#173a9e);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}
+.hd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hd h1{font-size:23px;font-weight:800;letter-spacing:.5px}
+.hd p{margin-top:4px;font-size:13px;opacity:.86}
+.tbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);font-size:17px;flex:0 0 auto}
+.stats{display:flex;gap:10px;margin-top:16px}
+.stats div{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;text-align:center}
+.stats b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.stats span{font-size:11px;opacity:.85}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .3s}
+/* 快捷入口 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{background:var(--card);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:15px}
+.act small{font-weight:400;font-size:11.5px;color:var(--sub)}
+.act.primary{background:linear-gradient(135deg,#2f6bff,#1d4ed8);color:#fff}
+.act.primary small{color:rgba(255,255,255,.82)}
+.act:active{transform:scale(.985)}
+/* 单元列表 */
+.sec-h{font-size:14px;color:var(--sub);font-weight:600;margin:20px 4px 8px;letter-spacing:.4px}
+.units{display:flex;flex-direction:column;gap:9px}
+.unit{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);text-align:left}
+.u-badge{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#eaf0ff,#d8e4ff);color:var(--brand2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:0 0 auto}
+html[data-theme="dark"] .u-badge{background:#1e2940;color:#9db9ff}
+.u-main{flex:1;min-width:0}
+.u-title{font-size:14.5px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-sub{font-size:11.5px;color:var(--sub);margin-top:2px}
+.u-bar{height:4px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.u-bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.chev{color:var(--sub);font-size:20px;flex:0 0 auto}
+/* 答题页头 */
+.q-hd{position:sticky;top:0;z-index:9;background:var(--card);display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+.q-hd .back{font-size:22px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.q-prog{flex:1;text-align:center;font-size:13px;color:var(--sub)}
+.q-prog b{font-size:16px;color:var(--text)}
+.star{font-size:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#c8ccd4}
+.star.on{color:#f5a524}
+.q-bar{height:3px;background:var(--line)}
+.q-bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+/* 题目 */
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;background:#eaf0ff;color:var(--brand2);font-weight:600}
+html[data-theme="dark"] .tag{background:#1d2740;color:#a9c0ff}
+.tag.ghost{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.q{font-size:17px;line-height:1.75;font-weight:600;letter-spacing:.2px}
+.q .blank{display:inline-block;min-width:64px;border-bottom:1.5px solid var(--brand);margin:0 2px}
+.code{background:#0f172a;color:#dbe4f3;font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;padding:12px 13px;border-radius:12px;overflow-x:auto;margin:12px 0 4px;white-space:pre;tab-size:4}
+html[data-theme="dark"] .code{background:#0a0e14;border:1px solid var(--line)}
+/* 选项 */
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;transition:.15s}
+.opt .lt{width:24px;height:24px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--sub);flex:0 0 auto;margin-top:1px}
+.opt .tx{flex:1;font-size:15.5px;line-height:1.55}
+.opt:active{transform:scale(.99)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .lt{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+/* 解析 */
+.panel{margin-top:16px;background:var(--card);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h3{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:6px}
+.ans{font-size:15.5px;font-weight:700;color:var(--ok)}
+.ans.bad{color:var(--bad)}
+.expl{font-size:14.5px;line-height:1.8;color:var(--text);white-space:pre-wrap}
+.self{display:flex;gap:10px;margin-top:14px}
+.self button{flex:1;padding:12px;border-radius:12px;font-weight:700;border:1.5px solid var(--line);background:var(--card)}
+.self button.ok{border-color:var(--ok);color:var(--ok)}
+.self button.no{border-color:var(--bad);color:var(--bad)}
+/* 底部操作 */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom button{flex:1;padding:12px 8px;border-radius:13px;font-weight:700;font-size:14.5px;background:var(--bg);color:var(--text)}
+.bottom button.primary{background:linear-gradient(135deg,#2f6bff,#1d4ed8);color:#fff}
+.bottom button:disabled{opacity:.45}
+.bottom button.wide{flex:1.6}
+/* 答题卡 */
+.mask{position:fixed;inset:0;background:rgba(10,14,22,.45);z-index:30;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;z-index:31;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:76vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px)}to{transform:none}}
+.sheet-hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin-bottom:12px}
+.sheet-hd span{font-size:12px;color:var(--sub);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.gi{aspect-ratio:1/1;border-radius:11px;background:var(--bg);border:1.5px solid transparent;font-weight:700;font-size:14px;color:var(--sub)}
+.gi.right{background:var(--okbg);color:var(--ok);border-color:var(--okline)}
+.gi.wrong{background:var(--badbg);color:var(--bad);border-color:var(--badline)}
+.gi.cur{border-color:var(--brand);color:var(--brand);background:var(--card)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--sub);margin:12px 2px 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+/* 结果 */
+.res{padding:24px 16px;text-align:center}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(var(--brand) var(--p),var(--line) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bg)}
+.ring b,.ring span{position:relative;z-index:1}
+.ring b{font-size:34px;font-weight:800;line-height:1}
+.ring span{font-size:12px;color:var(--sub);margin-top:4px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.res-grid div{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.res-grid b{display:block;font-size:20px}
+.res-grid span{font-size:11.5px;color:var(--sub)}
+.res-acts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.res-acts button{padding:14px;border-radius:14px;font-weight:700;background:var(--card);box-shadow:var(--shadow)}
+.res-acts button.primary{background:linear-gradient(135deg,#2f6bff,#1d4ed8);color:#fff}
+/* 列表页 */
+.li{display:flex;gap:10px;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow);text-align:left;width:100%}
+.li .no{font-weight:800;color:var(--sub);font-size:13px;min-width:22px}
+.li .txt{flex:1;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .rt{font-size:11px;color:var(--ok);font-weight:700}
+.li .rw{font-size:11px;color:var(--bad);font-weight:700}
+.empty{text-align:center;color:var(--sub);padding:60px 20px;font-size:14px}
+.foot{text-align:center;color:var(--sub);font-size:11.5px;line-height:1.9;padding:26px 10px 10px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;z-index:99;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>window.DATA={"total":187,"units":[{"title":"项目 1　Java 语言简介（P22—23）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"Sun 公司推出了以 Java 2 平台为核心的 J2ME、（ ）和 J2EE 三大平台。","id":"u1-fill-1","unit":1,"type":"fill","answer":"J2SE","expl":"J2SE 标准版（桌面与基础类库，另两版的基础）；J2EE 企业版（Web/企业级）；J2ME 微型版（嵌入式、手机）。现称 Java SE / Jakarta EE / Java ME。","result":"","options":[],"code":[]},{"num":2,"q":"Java 源程序一般包括两部分：（ ）和（ ）。","id":"u1-fill-2","unit":1,"type":"fill","answer":"类声明（类的定义） 和 类体","expl":"一个 .java 文件由若干类定义组成；每个类定义分「类声明（class 类名 extends… implements…）」与「类体（{…}，内含成员变量与方法）」。📌 若题目指整个源文件的结构，也可答「包声明/import 语句」和「类定义」。","result":"","options":[],"code":[]},{"num":3,"q":"Java 源程序文件和字节码文件的扩展名分别为（ ）和（ ）。","id":"u1-fill-3","unit":1,"type":"fill","answer":".java 和 .class","expl":"javac Hello.java 生成 Hello.class；java Hello 由 JVM 加载字节码运行。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"Java 具有许多优势和特点，以下（ ）特点能保证软件的可移植性。","id":"u1-choice-1","unit":1,"type":"choice","answer":"C","expl":"可移植性＝「一次编译，到处运行」：字节码与平台无关，由各平台的 JVM 解释执行。健壮性/安全性/动态性是别的特性。","result":"","options":["健壮性","安全性","跨平台","动态性"],"code":[]},{"num":2,"q":"下面（ ）不是 Java 语言的特点。","id":"u1-choice-2","unit":1,"type":"choice","answer":"D","expl":"Java 是动态语言（反射、动态加载类）；「静态性」不是它的特点。A、B、C 均是教材列举的特点。","result":"","options":["分布式计算","健壮性","跨平台","静态性"],"code":[]},{"num":3,"q":"一个 Java 源程序文件中可以有（ ）公共类。","id":"u1-choice-3","unit":1,"type":"choice","answer":"A","expl":"一个 .java 文件最多一个 public 类，且文件名必须与它同名；非 public 类可以有多个。","result":"","options":["一个","两个","多个","零个"],"code":[]},{"num":4,"q":"一个 Java 程序的执行是从（ ）。","id":"u1-choice-4","unit":1,"type":"choice","answer":"A","expl":"应用程序以 main 为唯一入口，main 返回即（主线程）结束。","result":"","options":["本程序的 main() 方法开始，到 main() 方法结束","本程序文件的第一个方法开始，到本程序文件的最后一个方法结束","本程序的 main() 方法开始，到本程序文件的最后一个方法结束","本程序文件的第一个方法开始，到本程序的 main() 方法结束"],"code":[]},{"num":5,"q":"关于 main() 方法的方法头，以下各项中合法的是（ ）。","id":"u1-choice-5","unit":1,"type":"choice","answer":"B","expl":"四项硬性要求：public、static、void、形参 String[] args。A 缺参数；C 返回 int；D 缺 static，JVM 都找不到入口。","result":"","options":["public static void main()","public static void main(String[] args)","public static int main(String[] args)","public void main(String[] args)"],"code":[]},{"num":6,"q":"编写 Java 程序时，若需要使用标准输入/输出语句，应在程序的开头写上（ ）。","id":"u1-choice-6","unit":1,"type":"choice","answer":"C","expl":"System.out 属 java.lang（自动导入），但键盘输入的 BufferedReader、InputStreamReader、Scanner 相关流类在 java.io（Scanner 在 java.util）。","result":"","options":["import java.awt.*;","import java.applet.Applet;","import java.io.*;","import java.awt.Graphics;"],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"Java 程序只支持控制台编程方式，不支持图形化编程方式","id":"u1-judge-1","unit":1,"type":"judge","answer":"错误","expl":"Java 提供 AWT、Swing（及 JavaFX）支持 GUI 编程，项目 7、8 就是图形界面。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"Java 源程序的文件名应和定义的公共类名保持一致，包括字母大小写的匹配","id":"u1-judge-2","unit":1,"type":"judge","answer":"正确","expl":"public class Hello 必须存为 Hello.java；Linux 下大小写敏感，写错就编译不过。","result":"","options":["正确","错误"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"简述面向对象的程序设计思想的特点。","id":"u1-short-1","unit":1,"type":"short","answer":"① 把客观世界中的事物抽象为类——类是具有相同属性（数据）和行为（方法）的对象的集合，对象是类的实例；② 程序以对象为基本单位，对象之间通过消息（方法调用）协作完成任务；③ 具有三大特性：封装（数据与操作捆绑、隐藏内部实现，只暴露接口）、继承（子类复用并扩展父类）、多态（同一消息对不同对象产生不同响应）；④ 优点是模块化程度高、可重用、易扩展、易维护，更接近人的思维习惯，适合大型程序开发。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"简述 Java 语言的三大开发平台。","id":"u1-short-2","unit":1,"type":"short","answer":"J2SE（Java 2 Platform Standard Edition，标准版）：面向桌面应用与基础类库，是另外两个平台的基础；J2EE（Enterprise Edition，企业版）：面向 Web 与企业级分布式应用，含 Servlet、JSP、EJB 等技术；J2ME（Micro Edition，微型版）：面向嵌入式设备与移动终端（早期手机、机顶盒）。现分别对应 Java SE、Jakarta EE、Java ME。","expl":"","result":"","options":[],"code":[]},{"num":3,"q":"简述图形化程序的主要特征。","id":"u1-short-3","unit":1,"type":"short","answer":"① 以窗口、对话框、菜单、按钮、文本框等图形元素呈现，所见即所得；② 界面由容器＋组件＋布局管理器搭出来；③ 事件驱动：程序不按固定顺序执行，而是等待用户操作（鼠标、键盘）并作出响应；④ 交互直观、友好，用户学习成本低；⑤ 界面外观可由 LookAndFeel 统一控制，跨平台风格一致。","expl":"","result":"","options":[],"code":[]}]}]},{"title":"项目 2　Java 程序基础（P46—48）","sections":[{"type":"choice","name":"选择题","items":[{"num":1,"q":"以下有关标识符的说法中，正确的是（ ）。","id":"u2-choice-1","unit":2,"type":"choice","answer":"C","expl":"标识符：首字符为字母、_、$，后续可加数字；不能是关键字/true/false/null；区分大小写（age 与 Age 是两个变量）。","result":"","options":["任何字符的组合都可形成一个标识符","Java 的关键字也可作为标识符使用","标识符是以字母、下画线或美元符号开头，后跟字母、数字、下画线或美元符号的字符组合","标识符是不区分大小写的"],"code":[]},{"num":2,"q":"以下几组标识符中，正确的是（ ）。","id":"u2-choice-2","unit":2,"type":"choice","answer":"D","expl":"A 组 if、C 组 while 是关键字；B 组 c*name 含非法字符 *；D 组三个都合法。","result":"","options":["c_name、if、_name","c*name、$name、mode","Result1、somml、while","$ast、_mmc、c$_fe"],"code":[]},{"num":3,"q":"以下说法中，正确的是（ ）。","id":"u2-choice-3","unit":2,"type":"choice","answer":"C","expl":"char 占 2 字节（UTF-16 编码），存 1 个字符；String 是类不是基本类型，A 错；B 前半对后半错。","result":"","options":["基本字符数据类型有字符和字符串两种","字符类型占两个字节，可保存两个字符","字符类型占两个字节，可保存一个字符","以上说法都是错误的"],"code":[]},{"num":4,"q":"以下关于浮点型变量的说法中，正确的是（ ）。","id":"u2-choice-4","unit":2,"type":"choice","answer":"D","expl":"3.14f→float，3.14d→double，3.14（无后缀）→double。三项均正确。","result":"","options":["带后缀 f 或 F 时系统认为是单精度浮点型变量","带后缀 d 或 D 时系统认为是双精度浮点型变量","没有后缀标记但含小数点或 E 指数时，系统默认是双精度浮点型变量","以上说法都正确"],"code":[]},{"num":5,"q":"以下关于变量赋值的说法中，错误的是（ ）。","id":"u2-choice-5","unit":2,"type":"choice","answer":"D","expl":"自动转换只发生在「低精度→高精度」（byte→short→int→long→float→double，char→int…）；高精度→低精度必须强制转换，否则编译错误，故 D 的「都会自动转换」不成立。","result":"","options":["变量只有在定义后才能使用","布尔型的变量值只能取 true 或 false","只有同类型同精度的值才能赋给同类型同精度的变量，不同类型不同精度要转换后才能赋值","不同类型和不同精度之间也能赋值，系统会自动转换"],"code":[]},{"num":6,"q":"数学表达式 x²+y²+xy 对应的正确的 Java 算术表达式是（ ）。","id":"u2-choice-6","unit":2,"type":"choice","answer":"D","expl":"Java 中 ^ 是按位异或不是乘方；乘号不能省略（xy、x(x+y) 非法）；只有 D 全用 * 写出。","result":"","options":["x^2+y^2+xy","x*x+y*y+xy","x(x+y)+y*y","x*x+y*y+x*y"],"code":[]},{"num":7,"q":"以下关系表达式中，正确的是（ ）。","id":"u2-choice-7","unit":2,"type":"choice","answer":"D","expl":"Java 关系运算符只有 > >= < <= == !=；没有 ≥、没有 <>（用 != 代替）；运算符不能缺左操作数。","result":"","options":["x≥y","x+y<>z",">=x","x+y!=z"],"code":[]},{"num":8,"q":"以下逻辑表达式中，正确的是（ ）。","id":"u2-choice-8","unit":2,"type":"choice","answer":"A","expl":"逻辑运算两侧必须是 boolean：B 中 x+y 是 int；C 中 z=a 是赋值表达式；D 中 x+y+z 是 int。","result":"","options":["(x+y>7)&&(x-y<1)","!(x+y)","(x+y>7)||(z=a)","(x+y+z)&&(z>=0)"],"code":[]},{"num":9,"q":"以下赋值语句中，正确的是（ ）。","id":"u2-choice-9","unit":2,"type":"choice","answer":"A","expl":"赋值号左边必须是变量：B 的 a+7 是表达式；C、D 中 b+7=c、c+7=d 不能作左值。A 是连续赋值，右结合，合法。","result":"","options":["a=b=c=d+100;","a+7=m;","a+=b+7=c;","a*=c+7=d;"],"code":[]},{"num":10,"q":"以下有关注释的说法中，正确的是（ ）。","id":"u2-choice-10","unit":2,"type":"choice","answer":"D","expl":"按教材口径：注释只给人看，编译时被丢弃，不参与生成目标程序，故 B 对、C 错；注释可放在任何位置，A 对。","result":"","options":["注释行可以出现在程序的任何地方","注释不是程序的组成部分，因为编译系统会忽略它","注释是程序的组成部分","A、B 项说法正确，C 项说法错误"],"code":[]}]},{"type":"analyse","name":"分析程序题","items":[{"num":1,"q":"阅读下面的程序，写出运行结果。","id":"u2-analyse-1","unit":2,"type":"analyse","answer":"先输出一个空行，然后依次输出 8、7、6（各占一行）。","expl":"println(\"\\n\") 输出「换行符＋回车换行」→ 空出一行；循环体是「先减后打印」：n=9→8 打印 8；9→…；n=7→6 打印 6；此时 6 > 6 为假，退出。⚠ 若把循环体只写 n--;，则退出后打印一次 6，注意大括号范围。","result":"先输出一个空行，然后依次输出 8、7、6（各占一行）。","options":[],"code":["public class Ex1 {","    public static void main(String[] args) {","        int n = 9;","        System.out.println(\"\\n\");","        while (n > 6) {","            n--;","            System.out.println(n);","        }","    }","}","运行结果："]},{"num":2,"q":"阅读下面的程序，写出运行结果。","id":"u2-analyse-2","unit":2,"type":"analyse","answer":"","expl":"do…while 先执行后判断。x-- 是后缀自减：先打印 23 再变 22；22>20 继续，打印 22→21；21>20 继续，打印 21→20；20>20 为假结束。","result":"","options":[],"code":["public class Ex2 {","    public static void main(String[] args) {","        int x = 23;","        do","            System.out.println(x--);","        while (x > 20);","    }","}","23","22","21","运行结果："]},{"num":3,"q":"阅读下面的程序，写出运行结果。","id":"u2-analyse-3","unit":2,"type":"analyse","answer":"6","expl":"1+2+3=6；循环结束后 i=4（但没输出 i）。","result":"6","options":[],"code":["public class Ex3 {","    public static void main(String[] args) {","        int i, sum = 0;","        for (i = 1; i <= 3; i++) sum += i;","        System.out.println(sum);","    }","}","运行结果："]},{"num":4,"q":"阅读下面的程序，写出运行结果。","id":"u2-analyse-4","unit":2,"type":"analyse","answer":"a=8  b=22","expl":"b 从 1 起，1%3==1 恒成立，于是每轮都走 b+=3; continue;（b-=5 永远不执行）：b＝1→4→7→10→13→16→19→22，共 7 轮，对应 a 从 1 走到 7；continue 之后执行 a++，a=8 时 b=22>=20，立即 break，此时 a 已经是 8。⚠ 关键点：continue 不会跳过 for 的 a++。","result":"a=8  b=22","options":[],"code":["public class Ex4 {","    public static void main(String[] args) {","        int a, b;","        for (a = 1, b = 1; a <= 100; a++) {","            if (b >= 20) break;","            if (b % 3 == 1) {","                b += 3;","                continue;","            }","            b -= 5;","        }","        System.out.println(\"a=\" + a + \"  b=\" + b);","    }","}","运行结果："]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"从键盘输入 4 个整数，输出其中最大的数。","id":"u2-coding-1","unit":2,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["import java.util.Scanner;","public class MaxOfFour {","    public static void main(String[] args) {","        Scanner sc = new Scanner(System.in);","        int max = Integer.MIN_VALUE;","        System.out.println(\"请输入4个整数：\");","        for (int i = 0; i < 4; i++) {","            int n = sc.nextInt();","            if (n > max) max = n;","        }","        System.out.println(\"最大值：\" + max);","        sc.close();","    }","}"]},{"num":2,"q":"输入一个 5 位整数，将它反向输出（12345 → 54321）。","id":"u2-coding-2","unit":2,"type":"coding","answer":"参考代码见解析","expl":"⚠ 若输入含前导 0（如 12000），整数方式会丢失前导 0；要保留就用字符串：new StringBuffer(String.valueOf(n)).reverse()。","result":"","options":[],"code":["import java.util.Scanner;","public class Reverse5 {","    public static void main(String[] args) {","        Scanner sc = new Scanner(System.in);","        int n = sc.nextInt();      // 12345","        int r = 0;","        while (n > 0) {","            r = r * 10 + n % 10;   // 取末位并倒序拼接","            n /= 10;","        }","        System.out.println(r);","    }","}"]},{"num":3,"q":"判断某一年是否为闰年。","id":"u2-coding-3","unit":2,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["import java.util.Scanner;","public class LeapYear {","    public static void main(String[] args) {","        Scanner sc = new Scanner(System.in);","        int y = sc.nextInt();","        boolean leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);","        System.out.println(y + (leap ? \" 是闰年\" : \" 不是闰年\"));","    }","}"]},{"num":4,"q":"输出 100～200 不能被 5 整除的数。","id":"u2-coding-4","unit":2,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["public class NotDiv5 {","    public static void main(String[] args) {","        for (int i = 100; i <= 200; i++) {","            if (i % 5 == 0) continue;   // 能被5整除的跳过","            System.out.print(i + \" \");","        }","    }","}"]}]}]},{"title":"项目 3　数组与字符串的处理（P56—57）","sections":[{"type":"choice","name":"选择题","items":[{"num":1,"q":"设有定义语句 int a[]={66,88,99}，则以下对此语句的叙述中错误的是（ ）。","id":"u3-choice-1","unit":3,"type":"choice","answer":"C","expl":"数组下标从 0 开始，本例合法下标是 0、1、2；a[3] 越界。","result":"","options":["定义了一个名为 a 的一维数组","a 数组有 3 个元素","a 数组的下标为 1、2、3","数组中的每个元素都是整数型"],"code":[]},{"num":2,"q":"定义 byte x[]={11,22,33,-66}，其中 0≤k≤3，则对 x 数组元素错误的引用是（ ）。","id":"u3-choice-2","unit":3,"type":"choice","answer":"C","expl":"k 最大取 3，k+5 最小 5、最大 8，全部越界；A 是 x[2]，B、D 都在 0—3 内。","result":"","options":["x[5-3]","x[k]","x[k+5]","x[0]"],"code":[]},{"num":3,"q":"int a[]={1,2,3,4,5,6,7,8,9,10}，为了输出数组 a 的最后一个元素，正确的是（ ）。","id":"u3-choice-3","unit":3,"type":"choice","answer":"B","expl":"10 个元素下标 0—9，最后一个 a[9]；a.length 是 10，a[a.length] 越界；a(8) 是方法调用语法。","result":"","options":["a[10]","a[9]","a[a.length]","a(8)"],"code":[]},{"num":4,"q":"int a[]=new int[8]，则 a.length 的值为（ ）。","id":"u3-choice-4","unit":3,"type":"choice","answer":"C","expl":"new int[8] 分配 8 个元素，length 恒为 8（不是最大下标 7）。","result":"","options":["6","7","8","9"],"code":[]},{"num":5,"q":"顺序执行下列程序语句后，b 的值是（　）。","id":"u3-choice-5","unit":3,"type":"choice","answer":"A","expl":"substring(begin,end) 取 [begin,end)，即下标 0、1 两个字符，结果是 \"He\"（教材 A 项印作 \"Hel\"，按选项取 A）。","result":"","code":["String a=\"Hello\";","String b=a.substring(0,2);"],"options":["Hel","hello","Hello","null"]},{"num":6,"q":"字符串 \"\\\"a\\\"\" 的长度是（ ）。","id":"u3-choice-6","unit":3,"type":"choice","answer":"A","expl":"转义后实际内容只有 3 个字符：双引号、字母 a、双引号 → 长度 3。⚠ 别把源码里的反斜杠数进去。","result":"","options":["3","4","5","6"],"code":[]}]},{"type":"fill","name":"填空题","items":[{"num":1,"q":"字符串分为两大类，一类是字符串常量，使用（ ）类的对象表示；另一类是字符串变量，使用（ ）类的对象表示。","id":"u3-fill-1","unit":3,"type":"fill","answer":"String；String（若强调\"可变的字符串\"则答 StringBuffer）","expl":"Java 中字符串常量与 String 变量都是 String 对象，String 内容不可变（每次修改都新建对象）；StringBuffer/StringBuilder 才是可变的「字符串缓冲区」。","result":"","options":[],"code":[]},{"num":2,"q":"String x[][]=new String[3][2]; x[0][0]=\"abc\"; x[0][1]=\"12345\"; 则 x.length 的值为（ ），x[0][1].length 的值为（ ）。","id":"u3-fill-2","unit":3,"type":"fill","answer":"3；5","expl":"x.length 取第一维（行数）＝3，x[0].length 才是 2；\"12345\" 的字符数为 5（字符串求长度用 length() 方法，数组用 length 属性）。","result":"","options":[],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"将一个数组中的元素按逆序输出。","id":"u3-coding-1","unit":3,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["public class ReverseArray {","    public static void main(String[] args) {","        int[] a = {12, 45, 7, 90, 33};","        for (int i = a.length - 1; i >= 0; i--) {","            System.out.print(a[i] + \" \");","        }","        // 也可用增强 for 正序存入另一数组再倒着打印","    }","}"]},{"num":2,"q":"求一个整数型数组的元素之和及平均值。","id":"u3-coding-2","unit":3,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["public class SumAvg {","    public static void main(String[] args) {","        int[] a = {78, 92, 65, 88, 70};","        int sum = 0;","        for (int x : a) sum += x;","        double avg = (double) sum / a.length;   // 必须强转，否则整除丢小数","        System.out.println(\"元素之和 = \" + sum);","        System.out.println(\"平均值 = \" + avg);","    }","}"]}]}]},{"title":"项目 4　Java 面向对象程序基础（P84—86）","sections":[{"type":"choice","name":"选择题","items":[{"num":1,"q":"关于构造方法，下列说法错误的是（ ）。","id":"u4-choice-1","unit":4,"type":"choice","answer":"A","expl":"构造方法可以重载（参数不同），不能被子类继承（子类只能通过 super() 调用）。B、C、D 都是构造方法的正确特征。","result":"","options":["构造方法不可以重载，但可以继承","构造方法用来初始化该类的一个新的对象","构造方法具有和类名相同的名称","构造方法不返回任何数据类型，且不用 void 声明"],"code":[]},{"num":2,"q":"在类的修饰符中，规定只能被同一个包中的类所使用的修饰符是（ ）。","id":"u4-choice-2","unit":4,"type":"choice","answer":"B","expl":"不写访问修饰符即「默认/包访问权限」：只有同一个包中的类可以访问。public 跨包可用；final、abstract 不是访问控制符。","result":"","options":["public","默认","final","abstract"],"code":[]},{"num":3,"q":"在成员方法的访问控制修饰符中，规定访问权限包含该类自身、同包的其他类和其他包的该子类的修饰符是（ ）。","id":"u4-choice-3","unit":4,"type":"choice","answer":"B","expl":"protected 的可见范围＝本类＋同包＋（其他包的）子类，正好对应题干三个条件。public 范围更大（所有类），题干没提\"所有类\"。","result":"","options":["默认","protected","private","public"],"code":[]},{"num":4,"q":"下面（ ）是正确的 main() 方法说明。","id":"u4-choice-4","unit":4,"type":"choice","answer":"B","expl":"必须是 public（JVM 可访问）＋static（不创建对象即可调用）＋void＋String[] 参数。","result":"","options":["public main(String[] args)","public static void main(String[] args)","private static void main(String[] args)","void main()"],"code":[]}]},{"type":"fill","name":"填空题","items":[{"num":1,"q":"Java 语言以（ ）为程序的基本单位，它是具有某些共同特性实体的集合，是一种抽象的概念。","id":"u4-fill-1","unit":4,"type":"fill","answer":"类","expl":"Java 程序由类构成，类是对象的抽象/模板，对象是类的实例。","result":"","options":[],"code":[]},{"num":2,"q":"把对象实例化可以生成多个对象，使用（ ）关键字为对象分配内存空间。","id":"u4-fill-2","unit":4,"type":"fill","answer":"new","expl":"new 类名(实参)：分配堆内存 → 调用构造方法初始化 → 返回对象引用赋给变量。","result":"","options":[],"code":[]},{"num":3,"q":"Java 语言中（ ）是所有类的根。","id":"u4-fill-3","unit":4,"type":"fill","answer":"Object","expl":"所有类（含数组）都直接或间接继承 java.lang.Object，它提供 toString()、equals()、hashCode() 等方法。","result":"","options":[],"code":[]},{"num":4,"q":"在 Java 中有一种叫作（ ）的特殊方法，在程序中用它来对类成员进行初始化。","id":"u4-fill-4","unit":4,"type":"fill","answer":"构造方法（构造器）","expl":"与类同名、无返回类型；new 时自动调用；可重载；子类构造方法首行用 super(...) 调用父类构造。","result":"","options":[],"code":[]},{"num":5,"q":"Java 中类成员的访问限定符有以下几种：private、public、（ ）、（ ）。其中，（ ）限定的范围最大。","id":"u4-fill-5","unit":4,"type":"fill","answer":"protected、默认（不写修饰符/包访问）；public","expl":"范围由小到大：private（本类）＜默认（本类＋同包）＜protected（＋其他包子类）＜public（所有）。","result":"","options":[],"code":[]},{"num":6,"q":"Java 语言中的 Math 类包含以下常用的方法：求绝对值的方法名为（ ），求平方根的方法名为（ ），求 x^y 的方法名为（ ）。","id":"u4-fill-6","unit":4,"type":"fill","answer":"abs()、sqrt()、pow()","expl":"另有 max()、min()、round()、random()；Math.pow(x,y) 返回 double。","result":"","options":[],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"类是一种类型，也是对象的模板","id":"u4-judge-1","unit":4,"type":"judge","answer":"正确","expl":"类是用户自定义的引用数据类型，是创建对象的模板。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"类中说明的方法可以定义在类体外","id":"u4-judge-2","unit":4,"type":"judge","answer":"错误","expl":"Java 的方法体必须写在类体内（与 C++ 不同，C++ 可在类外定义）。","result":"","options":["正确","错误"],"code":[]},{"num":3,"q":"实例方法中不能引用类变量","id":"u4-judge-3","unit":4,"type":"judge","answer":"错误","expl":"实例方法可以访问静态变量（类变量）和实例变量；反之，静态方法不能直接访问实例成员。","result":"","options":["正确","错误"],"code":[]},{"num":4,"q":"创建对象时系统将调用适当的构造方法给对象初始化","id":"u4-judge-4","unit":4,"type":"judge","answer":"正确","expl":"new 时按实参匹配调用相应构造方法；没有写构造方法时系统提供默认无参构造。","result":"","options":["正确","错误"],"code":[]},{"num":5,"q":"对象可作为方法参数，对象数组不能作为方法参数","id":"u4-judge-5","unit":4,"type":"judge","answer":"错误","expl":"对象数组同样是引用类型，完全可以作参数（void f(Student[] s)）。","result":"","options":["正确","错误"],"code":[]},{"num":6,"q":"class 是定义类的关键字","id":"u4-judge-6","unit":4,"type":"judge","answer":"正确","expl":"class 定义类，interface 定义接口，enum 定义枚举。","result":"","options":["正确","错误"],"code":[]},{"num":7,"q":"类及其属性、方法可以同时有一个以上的修饰符来修饰","id":"u4-judge-7","unit":4,"type":"judge","answer":"正确","expl":"如 public static final int MAX = 10;、public synchronized void f()。","result":"","options":["正确","错误"],"code":[]},{"num":8,"q":"类 A 和类 B 位于同一个包中，则除了私有成员，类 A 可以访问类 B 的所有其他成员","id":"u4-judge-8","unit":4,"type":"judge","answer":"正确","expl":"同包内默认、protected、public 成员都可访问，只有 private 不行。","result":"","options":["正确","错误"],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"已知类 A，编写 swap() 交换其两个成员变量。","id":"u4-coding-1","unit":4,"type":"coding","answer":"参考代码见解析","expl":"补充：也可写成外部静态方法 static void swap(A x){ int t=x.a1; x.a1=x.a2; x.a2=t; }（a1、a2 是默认权限，同包可访问）。Java 没有引用传递，所以不能写成 swap(int x,int y) 这类基本类型方法去交换外部变量。","result":"","options":[],"code":["class A {","    int a1, a2;","    A(int i, int j) { a1 = i; a2 = j; }","    // 方式一：在 A 内部加实例方法","    public void swap() {","        int t = a1; a1 = a2; a2 = t;","    }","}","public class TestSwap {","    public static void main(String[] args) {","        A a = new A(3, 8);","        System.out.println(\"交换前：\" + a.a1 + \",\" + a.a2);","        a.swap();","        System.out.println(\"交换后：\" + a.a1 + \",\" + a.a2);","    }","}"]},{"num":2,"q":"学生类 Student（属性：id、name、age、sex、phone；方法：有参构造、getAge、getSex、getPhone、toString）。","id":"u4-coding-2","unit":4,"type":"coding","answer":"参考代码见解析","expl":"📌 教材前后不一致：属性 phone 声明为 String，但构造方法形参是 long p、getPhone() 返回 long。按教材原样写会编译报错，上面用 String.valueOf() / Long.parseLong() 做了转换；如果老师允许，更合理的是把 phone 声明为 long、getPhone() 返回 long。","result":"","options":[],"code":["class Student {","    long id;          // 学号","    String name;      // 姓名","    int age;          // 年龄","    boolean sex;      // true 男 / false 女","    String phone;     // 联系电话","    Student(long i, String n, int a, boolean s, long p) {","        id = i; name = n; age = a; sex = s;","        phone = String.valueOf(p);       // 教材用 long 传参、属性却声明为 String","    }","    int getAge() { return age; }","    boolean getSex() { return sex; }","    long getPhone() { return Long.parseLong(phone); }","    public String toString() { return name + \"：\" + phone; }","}","public class TestStudent {","    public static void main(String[] args) {","        Student s = new Student(20230101L, \"张三\", 20, true, 13800001111L);","        System.out.println(\"年龄：\" + s.getAge());","        System.out.println(\"性别：\" + (s.getSex() ? \"男\" : \"女\"));","        System.out.println(\"电话：\" + s.getPhone());","        System.out.println(s);            // 自动调用 toString()","    }","}"]}]}]},{"title":"项目 5　Java 面向对象程序进阶（P110—112）","sections":[{"type":"choice","name":"选择题","items":[{"num":1,"q":"下列不属于面向对象编程的 3 个特征的是（ ）。","id":"u5-choice-1","unit":5,"type":"choice","answer":"B","expl":"三大特征＝封装、继承、多态。Java 取消了指针，用引用代替。","result":"","options":["封装","指针操作","多态","继承"],"code":[]},{"num":2,"q":"下列关于继承性的描述中，错误的是（ ）。","id":"u5-choice-2","unit":5,"type":"choice","answer":"C","expl":"Java 的类只支持单重继承（extends 一个父类），多重继承要用接口实现。A、B、D 均正确。","result":"","options":["一个类可以同时生成多个子类","子类继承父类除了 private 修饰之外的所有成员","Java 语言支持单重继承和多重继承","Java 语言通过接口实现多重继承"],"code":[]},{"num":3,"q":"下列关于多态的描述中，错误的是（ ）。","id":"u5-choice-3","unit":5,"type":"choice","answer":"A","expl":"Java 不支持运算符重载（+ 对字符串的拼接是语言内建，不算重载）；方法重载、成员变量隐藏、多态提升抽象性都成立。","result":"","options":["Java 语言允许运算符重载","Java 语言允许方法重载","Java 语言允许成员变量覆盖","多态性提高了程序的抽象性和简洁性"],"code":[]},{"num":4,"q":"关键字 super 的作用是（ ）。","id":"u5-choice-4","unit":5,"type":"choice","answer":"D","expl":"super.变量、super.方法()、super(实参) 三种用法，分别对应 A、B、C。","result":"","options":["访问父类被隐藏的成员变量","调用父类中被重载（覆盖）的方法","调用父类的构造方法","以上都是"],"code":[]},{"num":5,"q":"下列关于接口的描述中，错误的是（ ）。","id":"u5-choice-5","unit":5,"type":"choice","answer":"B","expl":"一个类可以 implements 多个接口（class A implements X, Y, Z），且接口之间可 extends 多继承。","result":"","options":["接口实际上是由常量和抽象方法构成的特殊类","一个类只允许继承一个接口","定义接口使用的关键字是 interface","在实现接口的类中通常要给出接口中定义的抽象方法的具体实现"],"code":[]},{"num":6,"q":"下面关于包的描述中，错误的是（ ）。","id":"u5-choice-6","unit":5,"type":"choice","answer":"A","expl":"包是类/接口的集合（命名空间），不是\"对象的集合\"；package 声明包、import 引入包，无名包即\"默认包\"。","result":"","options":["包是若干对象的集合","使用 package 语句创建包","使用 import 语句引入包","包分为有名包和无名包两种"],"code":[]},{"num":7,"q":"如果 java.abc.def 中包含 xyz 类，则该类可记作（ ）。","id":"u5-choice-7","unit":5,"type":"choice","answer":"C","expl":"类的全限定名＝包名＋类名，逐级用 . 连接：包.子包.类名。","result":"","options":["java.xyz","java.abc.xyz","java.abc.def.xyz","java.xyz.abc"],"code":[]},{"num":8,"q":"下列方法中，与方法 public void add(int a){} 为不合理的重载方法的是（ ）。","id":"u5-choice-8","unit":5,"type":"choice","answer":"B","expl":"重载只看方法名＋参数列表，与返回值无关。B 只是返回值不同、参数完全相同 → 重复定义，编译错误。","result":"","options":["public void add(char a)","public int add(int a)","public void add(int a, int b)","public void add(float a)"],"code":[]},{"num":9,"q":"设有 public class Parent{ int change(){} }、class Child extends Parent{ }，则下面（ ）方法可加入 Child 类中。","id":"u5-choice-9","unit":5,"type":"choice","answer":"A","expl":"A：覆盖父类方法并把访问权限由默认扩大为 public，合法。C：覆盖时缩小权限，编译错误；D：非抽象类中不能有抽象方法，错误。B 语法上也合法（属重载），但题目考\"覆盖规则\"，取 A。","result":"","options":["public int change(){}","final int change(int i){}","private int change(){}","abstract int change(){}"],"code":[]}]},{"type":"fill","name":"填空题","items":[{"num":1,"q":"在 Java 程序中，把关键字（ ）加到方法名称的前面，可实现子类调用父类的方法。","id":"u5-fill-1","unit":5,"type":"fill","answer":"super","expl":"super.方法名()；同理 super.变量 访问被隐藏的父类成员。","result":"","options":[],"code":[]},{"num":2,"q":"接口是一种只含有抽象方法或（ ）的特殊抽象类。","id":"u5-fill-2","unit":5,"type":"fill","answer":"常量（public static final 常量）","expl":"接口成员默认 public；变量默认 public static final，方法默认 public abstract。","result":"","options":[],"code":[]},{"num":3,"q":"如果一个类中定义了几个名为 method 的方法，这些方法的参数都是整数，则这些方法的（ ）必须是不同的，这种现象称为方法的重载。","id":"u5-fill-3","unit":5,"type":"fill","answer":"参数个数或参数类型（参数列表/签名）","expl":"重载与返回值、修饰符无关，只看参数列表。","result":"","options":[],"code":[]},{"num":4,"q":"Java 使用固定于首行的（ ）语句来创建包。","id":"u5-fill-4","unit":5,"type":"fill","answer":"package","expl":"package com.test; 必须是源文件第一条非注释语句；一个文件只能有一条。","result":"","options":[],"code":[]},{"num":5,"q":"Java 的多态性主要表现在（ ）、（ ）和（ ）3 个方面。","id":"u5-fill-5","unit":5,"type":"fill","answer":"方法重载、方法覆盖（重写）、动态绑定（父类引用指向子类对象）","expl":"重载是编译期多态，覆盖＋动态绑定是运行期多态（本项目重点）。","result":"","options":[],"code":[]},{"num":6,"q":"没有子类的类称为（ ），不能被子类重载（覆盖）的方法称为（ ），不能改变值的量称为（ ）。","id":"u5-fill-6","unit":5,"type":"fill","answer":"final 类（最终类）、final 方法、常量（final 变量）","expl":"final 三处用法：类不可继承、方法不可覆盖、变量不可重新赋值。","result":"","options":[],"code":[]}]},{"type":"analyse","name":"分析程序题","items":[{"num":1,"q":"阅读下面的程序，写出运行结果。","id":"u5-analyse-1","unit":5,"type":"analyse","answer":"","expl":"a1 的编译期类型是 Aclass、运行期类型是 Bclass。a1.go() 调用的是子类覆盖后的方法（动态绑定）；只有成员方法才有多态，成员变量没有。","result":"","options":[],"code":["class Aclass {","    void go() { System.out.println(\"Aclass\"); }","}","public class Bclass extends Aclass {","    void go() { System.out.println(\"Bclass\"); }","    public static void main(String[] args) {","        Aclass a = new Aclass();","        Aclass a1 = new Bclass();","        a.go();","        a1.go();","    }","}","Aclass","Bclass","运行结果："]},{"num":2,"q":"阅读下面的程序，写出运行结果。","id":"u5-analyse-2","unit":5,"type":"analyse","answer":"30","expl":"内部类对象通过 外部类对象.new 内部类() 创建；d.step=29，d.run(d) 把 d 自己的引用当实参传进去，fast.step++ 让 d.step 变成 30。","result":"30","options":[],"code":["class Exercises6_3 {","    class Dog {","        private String name;","        private int age;","        public int step;","        Dog(String s, int a) { name = s; age = a; step = 0; }","        public void run(Dog fast) { fast.step++; }","    }","    public static void main(String[] args) {","        Exercises6_3 a = new Exercises6_3();","        Dog d = a.new Dog(\"Tom\", 3);","        d.step = 29;","        d.run(d);","        System.out.println(\"\" + d.step);","    }","}","运行结果："]},{"num":3,"q":"阅读下面的程序，写出运行结果。","id":"u5-analyse-3","unit":5,"type":"analyse","answer":"","expl":"new Ex(\"Tom\") → Ex(String) 首行 super(s) → TT(String) 首行 this() → TT() 先打印 what a pleasure!，返回后打印 I am Tom，返回后打印 How do you do?。⚠ this() 与 super() 都必须放在构造方法第一行，不能同时出现。","result":"","options":[],"code":["class TT {","    public TT() { System.out.println(\"what a pleasure!\"); }","    public TT(String s) {","        this();","        System.out.println(\"I am \" + s);","    }","}","public class Ex extends TT {","    public static void main(String[] args) {","        Ex t = new Ex(\"Tom\");","    }","    public Ex(String s) {","        super(s);","        System.out.println(\"How do you do?\");","    }","    public Ex() { this(\"I am Tom\"); }","}","what a pleasure!","I am Tom","How do you do?","运行结果："]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"已知 class S{ double r; }，编写子类：含计算圆面积的 area()，并用 super 初始化父类成员。","id":"u5-coding-1","unit":5,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["class S {","    double r;","}","class Circle extends S {","    Circle(double r) {","        super();          // 调用父类无参构造（可省略）","        super.r = r;      // 用 super 访问并初始化父类成员 r","    }","    double area() {","        return Math.PI * r * r;    // 等价于 super.r * super.r * Math.PI","    }","}","public class TestCircle {","    public static void main(String[] args) {","        Circle c = new Circle(2.0);","        System.out.printf(\"半径 %.1f 的圆面积 = %.2f%n\", c.r, c.area());","    }","}"]},{"num":2,"q":"已知抽象类 AbstractShape，编写其子类实现 getArea() 与 getGirth()（圆）。","id":"u5-coding-2","unit":5,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["abstract class AbstractShape {","    final double PI = 3.1415926;","    public abstract double getArea();","    public abstract double getGirth();","}","class CircleShape extends AbstractShape {","    double r;","    CircleShape(double r) { this.r = r; }","    public double getArea()  { return PI * r * r; }","    public double getGirth() { return 2 * PI * r; }","}","public class TestShape2 {","    public static void main(String[] args) {","        AbstractShape s = new CircleShape(3);   // 抽象类不能 new，但可以作引用类型","        System.out.println(\"面积 = \" + s.getArea());","        System.out.println(\"周长 = \" + s.getGirth());","    }","}"]},{"num":3,"q":"设计乘法类 Multiplication，定义 3 个同名 mul() 方法实现重载。","id":"u5-coding-3","unit":5,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["class Multiplication {","    public int mul(int a, int b)            { return a * b; }          // 两个整数","    public double mul(double a, double b)   { return a * b; }          // 两个浮点数","    public double mul(double a, double b, double c) { return a * b * c; } // 三个浮点数","}","public class TestMul {","    public static void main(String[] args) {","        Multiplication m = new Multiplication();","        System.out.println(\"3*4 = \" + m.mul(3, 4));","        System.out.println(\"1.5*2.0 = \" + m.mul(1.5, 2.0));","        System.out.println(\"1.5*2.0*3.0 = \" + m.mul(1.5, 2.0, 3.0));","    }","}"]},{"num":4,"q":"定义接口 Shape，用类 Cylinder 实现接口中的抽象方法。","id":"u5-coding-4","unit":5,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["interface Shape {","    double area();     // 默认 public abstract","    double girth();","}","class Cylinder implements Shape {","    double r, h;","    Cylinder(double r, double h) { this.r = r; this.h = h; }","    public double area()  { return 2 * Math.PI * r * r + 2 * Math.PI * r * h; } // 表面积","    public double girth() { return 2 * Math.PI * r; }                          // 底面周长","}","public class TestCylinder {","    public static void main(String[] args) {","        Shape s = new Cylinder(2, 5);      // 接口引用指向实现类对象（多态）","        System.out.println(\"表面积 = \" + s.area());","        System.out.println(\"底面周长 = \" + s.girth());","    }","}"]}]}]},{"title":"项目 6　Java 程序的异常处理（P133—134）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"捕获异常要求在程序的方法中预先声明，在调用方法时用 try…catch…（ ）语句捕获并处理。","id":"u6-fill-1","unit":6,"type":"fill","answer":"finally","expl":"完整的异常处理结构：try{…}catch(…){…}finally{…}，finally 负责释放资源，无论是否发生异常都执行。","result":"","options":[],"code":[]},{"num":2,"q":"Java 语言中，那些可预料和不可预料的出错称为（ ）。","id":"u6-fill-2","unit":6,"type":"fill","answer":"异常（Exception）","expl":"异常是程序运行时的非正常事件，用对象表示；区别于语法错误（编译期就过不去）。","result":"","options":[],"code":[]},{"num":3,"q":"JVM 能自动处理（ ）异常。","id":"u6-fill-3","unit":6,"type":"fill","answer":"运行时异常（RuntimeException）","expl":"运行时异常（除零、空指针、越界等）不需要强制声明/捕获，由 JVM 抛出并终止线程；受检异常必须由程序员处理。","result":"","options":[],"code":[]},{"num":4,"q":"抛出异常、生成异常对象都可以通过（ ）语句实现。","id":"u6-fill-4","unit":6,"type":"fill","answer":"throw","expl":"throw new XXXException(\"...\") 抛出一个异常对象；throws 只做声明。","result":"","options":[],"code":[]},{"num":5,"q":"Throwable 类有两个子类：（ ）类和 Exception 类。","id":"u6-fill-5","unit":6,"type":"fill","answer":"Error","expl":"Error 表示 JVM 层面的严重问题（内存溢出等），程序一般无法处理。","result":"","options":[],"code":[]},{"num":6,"q":"捕获异常的统一出口通过（ ）语句实现。","id":"u6-fill-6","unit":6,"type":"fill","answer":"finally","expl":"finally 块中的代码是异常处理的统一出口，常用于关闭流、释放连接。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"Java 语言中（ ）关键字可以抛出异常。","id":"u6-choice-1","unit":6,"type":"choice","answer":"C","expl":"throw 抛对象；throws 声明；transient 是序列化修饰符；static 是静态修饰符。","result":"","options":["transient","finally","throw","static"],"code":[]},{"num":2,"q":"（ ）类是所有异常类的父类。","id":"u6-choice-2","unit":6,"type":"choice","answer":"A","expl":"层次：Throwable → Error / Exception；Exception → RuntimeException 及各种受检异常。","result":"","options":["Throwable","Error","Exception","AWTError"],"code":[]},{"num":3,"q":"在 Java 语言中，异常处理的出口是（ ）。","id":"u6-choice-3","unit":6,"type":"choice","answer":"C","expl":"finally 是\"统一出口\"，一定会执行（System.exit(0) 等极端情况除外）。","result":"","options":["try{…}子句","catch{…}子句","finally{…}子句","以上说法都不对"],"code":[]},{"num":4,"q":"对于如下程序的执行，说法错误的是（　）。","id":"u6-choice-4","unit":6,"type":"choice","answer":"C","expl":"见下方代码与解析。","result":"","code":["class MultiCatch{","    public static void main(String []args){","        try","        {","            int a=args.length;","            int b=42/a;","            int c[]={1};","            c[42]=99;","            System.out.println(\"b=\"+b);","        }","        catch(ArithmeticException e)","        {","            System.out.println(\"除0异常: \"+e);","        }","        catch(ArrayIndexOutOfBoundsException e)","        {","            System.out.println(\"数组下标越界异常: \"+e);","        }","    }","}"],"options":["程序将输出第15行的异常信息","程序第9行出错","程序将输出\"b=42\"","程序将输出第19行的异常信息"]},{"num":5,"q":"当方法遇到异常又不知如何处理时，下列说法中正确的是（ ）。","id":"u6-choice-5","unit":6,"type":"choice","answer":"C","expl":"本方法不处理就用 throws 声明，交给调用者处理；throw 是主动抛出，throws 才是声明。","result":"","options":["捕获异常","抛出异常","声明异常","嵌套异常"],"code":[]},{"num":6,"q":"一个异常将终止（ ）。","id":"u6-choice-6","unit":6,"type":"choice","answer":"A","expl":"未被捕获的异常会沿调用栈上传，最终终止整个程序（线程）；若被捕获，则只终止 try 块内剩余语句，程序继续。","result":"","options":["整个程序","抛出异常的方法","产生异常的 try 语句块","以上说法都不对"],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"异常类对象代表当前出现的一个具体异常","id":"u6-judge-1","unit":6,"type":"judge","answer":"正确","expl":"抛出的异常是一个对象，携带类型、消息、堆栈等信息。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"Java 语言中的所有异常类都是 java.lang.Throwable 的子类","id":"u6-judge-2","unit":6,"type":"judge","answer":"正确","expl":"包括 Error 与 Exception 两条分支。","result":"","options":["正确","错误"],"code":[]},{"num":3,"q":"如果异常发生时没有捕获异常的代码，程序会正常执行","id":"u6-judge-3","unit":6,"type":"judge","answer":"错误","expl":"未被捕获则向上抛出，最终由 JVM 默认处理并终止程序（打印堆栈）。","result":"","options":["正确","错误"],"code":[]},{"num":4,"q":"程序中抛出异常时只能抛出自定义的异常对象","id":"u6-judge-4","unit":6,"type":"judge","answer":"错误","expl":"可以抛任何 Throwable 子类对象，如 new ArithmeticException()、new IllegalArgumentException()。","result":"","options":["正确","错误"],"code":[]},{"num":5,"q":"一个异常处理中 finally 语句块只能有一个或者没有","id":"u6-judge-5","unit":6,"type":"judge","answer":"正确","expl":"一个 try 最多一个 finally；finally 可省略（也可与 catch 二选一，但 try 必须配 catch 或 finally）。","result":"","options":["正确","错误"],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"自定义 Triangle 类，其中有成员 x、y、z 作为 3 条边长，构造方法 Triangle(x,y,z) 分别给 x、y、z 赋值，求面积方法 getArea() 和显示三角形信息方法 showInfo()。当 3 条边不能构成一个三角形时要抛出自定义异常 NotTriException，否则显示正确信息。在另外一个类的主方法中构造一个 Triangle 对象，显示三角形信息和面积，要求捕获异常。","id":"u6-coding-1","unit":6,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["// 自定义异常：三边不能构成三角形","class NotTriException extends Exception {","    public NotTriException(String msg) { super(msg); }","}","class Triangle {","    double x, y, z;","    Triangle(double x, double y, double z) throws NotTriException {","        if (x <= 0 || y <= 0 || z <= 0 || x + y <= z || x + z <= y || y + z <= x)","            throw new NotTriException(\"三边 \" + x + \",\" + y + \",\" + z + \" 不能构成三角形\");","        this.x = x; this.y = y; this.z = z;","    }","    double getArea() {                       // 海伦公式","        double p = (x + y + z) / 2;","        return Math.sqrt(p * (p - x) * (p - y) * (p - z));","    }","    void showInfo() {","        System.out.printf(\"三边：%.2f, %.2f, %.2f  面积：%.4f%n\", x, y, z, getArea());","    }","}","public class TestTriangle {","    public static void main(String[] args) {","        try {","            new Triangle(3, 4, 5).showInfo();     // 正常","            new Triangle(1, 2, 5).showInfo();     // 抛异常","        } catch (NotTriException e) {","            System.out.println(\"捕获异常：\" + e.getMessage());","        }","        System.out.println(\"程序继续执行\");","    }","}"]}]}]},{"title":"项目 7　图形用户界面（P155—156）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"Java 图形用户界面技术经历了两个发展阶段：通过提供 AWT 开发包和（ ）开发包来体现。","id":"u7-fill-1","unit":7,"type":"fill","answer":"Swing","expl":"AWT（java.awt，重量级）→ Swing（javax.swing，轻量级）；JavaFX 是更新的第三代。","result":"","options":[],"code":[]},{"num":2,"q":"（ ）布局管理器使容器中各个组件呈网格布局，平均占据容器空间。","id":"u7-fill-2","unit":7,"type":"fill","answer":"GridLayout","expl":"GridLayout 把容器切成 m 行 n 列等大的格子，组件按加入顺序填满；BorderLayout 分五区；FlowLayout 流水式排列。","result":"","options":[],"code":[]},{"num":3,"q":"框架的默认布局管理器是（ ）。","id":"u7-fill-3","unit":7,"type":"fill","answer":"BorderLayout","expl":"Frame/JFrame 的 ContentPane 默认 BorderLayout；Panel/JPanel 默认 FlowLayout；Applet 默认 FlowLayout。","result":"","options":[],"code":[]},{"num":4,"q":"在组件中显示时所用的字体可以用（ ）方法设置。","id":"u7-fill-4","unit":7,"type":"fill","answer":"setFont()","expl":"label.setFont(new Font(\"宋体\", Font.BOLD, 16));。","result":"","options":[],"code":[]},{"num":5,"q":"容器里的组件的位置和大小是由（ ）决定的。","id":"u7-fill-5","unit":7,"type":"fill","answer":"布局管理器","expl":"布局管理器负责组件定位与尺寸；设为 null 时用 setBounds(x,y,w,h) 绝对定位。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"向容器添加新组件的方法是（ ）。","id":"u7-choice-1","unit":7,"type":"choice","answer":"A","expl":"container.add(组件)；移除用 remove()，校验用 validate()。","result":"","options":["add() 方法","insert() 方法","fill() 方法","set() 方法"],"code":[]},{"num":2,"q":"关于布局管理器，下列说法正确的是（ ）。","id":"u7-choice-2","unit":7,"type":"choice","answer":"C","expl":"布局管理器是接口（LayoutManager），实现类有 FlowLayout 等，B 错；与\"网上发布\"无关，A 错。","result":"","options":["布局管理器用来部署 Java 应用程序的网上发布","布局管理器本身不是接口","布局管理器用来管理组件放置在容器的位置和大小","以上说法都不对"],"code":[]},{"num":3,"q":"关于 Panel，下列说法错误的是（ ）。","id":"u7-choice-3","unit":7,"type":"choice","answer":"A","expl":"Panel 无标题栏、不能独立作为窗口显示，必须放进 Frame/Dialog 等顶层容器；但它本身既是组件又是容器（D 对）。","result":"","options":["Panel 可以作为最外层的容器单独存在","Panel 必须作为一个组件放置在其他容器中","Panel 可以是透明的，没有边框和标题","Panel 是一种组件，也是一种容器"],"code":[]},{"num":4,"q":"布局管理器的相关类是（ ）。","id":"u7-choice-4","unit":7,"type":"choice","answer":"D","expl":"三者都是 LayoutManager 的实现类。","result":"","options":["FlowLayout","BorderLayout","GridLayout","以上选项都是"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"什么是 Swing？Swing 与 AWT 有哪些不同？","id":"u7-short-1","unit":7,"type":"short","answer":"Swing 是建立在 AWT 基础之上的轻量级图形组件库（javax.swing），组件绝大多数用纯 Java 绘制，不依赖操作系统的本地\"同级组件\"。\n区别要点：① 实现方式：AWT 是重量级（peer 组件，依赖本地窗口系统），Swing 是轻量级（自绘，占用资源少）；② 外观：AWT 随平台变化，Swing 可用 LookAndFeel 统一风格（Metal/Windows/Motif）；③ 组件丰富度：Swing 提供 JTable、JTree、JTabbedPane、JScrollPane、JToolBar 等 AWT 没有的组件；④ 功能：Swing 支持双缓冲（减少闪烁）、边框、图标、工具提示、可插入外观；⑤ 命名：Swing 组件多以 J 开头（JButton、JFrame），AWT 不带 J（Button、Frame）；⑥ 混用：Swing 可以与 AWT 混用，但顶层窗口仍靠 AWT 的窗口系统。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"Swing 有哪些常用组件？","id":"u7-short-2","unit":7,"type":"short","answer":"顶层容器 JFrame、JDialog；中间容器 JPanel、JScrollPane、JSplitPane、JTabbedPane；基本组件 JButton、JLabel、JTextField、JPasswordField、JTextArea、JCheckBox、JRadioButton（配合 ButtonGroup）、JComboBox、JList、JTable、JSlider、JProgressBar；菜单与工具栏 JMenuBar、JMenu、JMenuItem、JPopupMenu、JToolBar；对话框 JOptionPane、JFileChooser、JColorChooser。","expl":"","result":"","options":[],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"制作下图所示的用户界面（教材图 7-30）：第一行为「职业：○教师 ○学生」单选按钮，第二、三行为「爱好：□足球 □篮球」与「□羽毛球」复选框，窗口标题为「编程题」。","id":"u7-coding-1","unit":7,"type":"coding","answer":"参考代码见解析","expl":"要点：单选按钮必须放进 ButtonGroup 才能互斥；复选按钮各自独立。\n---","result":"","options":[],"code":["import javax.swing.*;","import java.awt.*;","public class Ex7_4 extends JFrame {","    public Ex7_4() {","        setTitle(\"编程题\");","        setSize(280, 170);","        setDefaultCloseOperation(EXIT_ON_CLOSE);","        setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));","        // 第一行：职业（单选，必须用 ButtonGroup 分组）","        JPanel p1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));","        p1.add(new JLabel(\"职业：\"));","        ButtonGroup bg = new ButtonGroup();","        JRadioButton teacher = new JRadioButton(\"教师\", true);","        JRadioButton student = new JRadioButton(\"学生\");","        bg.add(teacher); bg.add(student);","        p1.add(teacher); p1.add(student);","        // 第二、三行：爱好（复选）","        JPanel p2 = new JPanel();","        p2.setLayout(new BoxLayout(p2, BoxLayout.Y_AXIS));","        JPanel r1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));","        r1.add(new JLabel(\"爱好：\"));","        r1.add(new JCheckBox(\"足球\"));","        r1.add(new JCheckBox(\"篮球\"));","        JPanel r2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));","        r2.add(new JLabel(\"　　　\"));","        r2.add(new JCheckBox(\"羽毛球\"));","        p2.add(r1); p2.add(r2);","        add(p1); add(p2);","        setVisible(true);","    }","    public static void main(String[] args) { new Ex7_4(); }","}"]}]}]},{"title":"项目 8　事件处理（P179—180）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"当用户在 TextField 中输入一行文字并按 Enter 键后，程序实现（ ）接口可实现对回车事件的响应。","id":"u8-fill-1","unit":8,"type":"fill","answer":"ActionListener","expl":"文本框回车触发 ActionEvent，用 addActionListener(this) 注册，在 actionPerformed 中处理。","result":"","options":[],"code":[]},{"num":2,"q":"Java 的事件处理程序一般包括：建立事件源、（ ）和将事件源注册到监听器。","id":"u8-fill-2","unit":8,"type":"fill","answer":"实现事件监听器接口（编写事件处理器）","expl":"三步：创建事件源 → 实现监听器接口并写处理方法 → addXxxListener() 注册。","result":"","options":[],"code":[]},{"num":3,"q":"Swing 的事件处理机制包括：（ ）、事件和事件处理器。","id":"u8-fill-3","unit":8,"type":"fill","answer":"事件源","expl":"经典三要素：事件源（产生事件的组件）、事件（封装事件信息的对象）、事件处理器（监听器中响应的方法）。","result":"","options":[],"code":[]},{"num":4,"q":"传递给实现了 java.awt.event.MouseMotionListener 接口的类中 mouseDragged() 方法的事件对象是（ ）类。","id":"u8-fill-4","unit":8,"type":"fill","answer":"MouseEvent","expl":"鼠标类事件统一用 MouseEvent 承载（坐标、按键、点击次数）。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"事件处理是（ ）。","id":"u8-choice-1","unit":8,"type":"choice","answer":"B","expl":"\"对用户操作的描述\"是事件对象本身；事件处理是接收并响应。","result":"","options":["对用户操作的描述","接收事件对象并对其进行处理","图形用户界面上的组件","以上都不是"],"code":[]},{"num":2,"q":"关于框架，下列说法错误的是（ ）。","id":"u8-choice-2","unit":8,"type":"choice","answer":"B","expl":"键盘事件只发给拥有焦点的组件，Frame 本身一般不直接收键盘事件（需给内部组件加 KeyListener）；关闭窗口产生 WindowEvent（WINDOW_CLOSING）。","result":"","options":["框架是顶级窗口","Frame 可以直接监听键盘输入事件","框架可以显示标题，重置大小","当 Frame 关闭时，将产生 WindowEvent 事件"],"code":[]},{"num":3,"q":"当敲击一次键盘时执行（ ）方法。","id":"u8-choice-3","unit":8,"type":"choice","answer":"B","expl":"按下键触发 keyPressed，松开触发 keyReleased，产生字符触发 keyTyped；Java 没有 keyDown。","result":"","options":["keyTyped()","keyPressed()","keyReleased()","keyDown()"],"code":[]},{"num":4,"q":"实现下列（ ）接口可以对 TextField 对象的事件进行监听和处理。","id":"u8-choice-4","unit":8,"type":"choice","answer":"A","expl":"文本框回车/按钮点击都是动作事件；FocusListener 监听焦点，MouseMotionListener 监听拖动。","result":"","options":["ActionListener","FocusListener","MouseMotionListener","WindowListener"],"code":[]},{"num":5,"q":"下列（ ）不是事件处理机制中的角色。","id":"u8-choice-5","unit":8,"type":"choice","answer":"C","expl":"三要素是事件源、事件、事件处理器（监听器）；\"事件接口\"不是角色。","result":"","options":["事件","事件源","事件接口","事件处理器"],"code":[]},{"num":6,"q":"事件处理机制能够让图形用户界面响应用户的操作，主要涉及（ ）。","id":"u8-choice-6","unit":8,"type":"choice","answer":"D","expl":"三者共同构成事件处理模型。","result":"","options":["事件","事件处理","事件源","以上都是"],"code":[]},{"num":7,"q":"事件源是（ ）。","id":"u8-choice-7","unit":8,"type":"choice","answer":"A","expl":"事件源＝产生事件的组件（按钮、文本框等）；B 是监听器/处理器，C 是事件对象。","result":"","options":["图形用户界面上的组件","处理事件的类","对用户操作的描述","以上都不是"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"Java 程序中事件处理涉及哪些方面？","id":"u8-short-1","unit":8,"type":"short","answer":"① 事件源：产生事件的组件（Button、TextField、Frame…）；② 事件类：封装事件信息的对象（ActionEvent、MouseEvent、KeyEvent、WindowEvent…），继承自 AWTEvent；③ 事件监听器接口：规定处理方法（如 ActionListener.actionPerformed）；④ 事件处理器：实现接口、编写具体响应逻辑的类或匿名内部类；⑤ 注册：事件源.addXxxListener(监听器对象)；⑥ 事件分发：事件发生时由事件源回调监听器方法（观察者模式/回调机制）。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"请说明事件监听器接口的用途。","id":"u8-short-2","unit":8,"type":"short","answer":"监听器接口定义\"某类事件发生时应该调用什么方法\"的规范（如 ActionListener 只有 actionPerformed(ActionEvent e)）。事件源持有实现该接口的对象，事件发生时自动回调其方法，从而实现事件源与处理逻辑解耦：同一个组件可以换不同监听器，同一个监听器也可被多个组件注册。","expl":"","result":"","options":[],"code":[]},{"num":3,"q":"请说明适配器的用途。","id":"u8-short-3","unit":8,"type":"short","answer":"适配器（Adapter，如 MouseAdapter、KeyAdapter、WindowAdapter、FocusAdapter）是监听器接口的抽象实现类，已把接口中所有方法写成空实现。使用时只需继承适配器、重写关心的方法，免去为 MouseListener 的 5 个方法都写空方法的麻烦；但适配器是类，继承后不能再继承别的类。","expl":"","result":"","options":[],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"计算所输入数值的平方值（图 8-17）","id":"u8-coding-1","unit":8,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["import javax.swing.*;","import java.awt.*;","import java.awt.event.*;","public class SquareFrame extends JFrame implements ActionListener {","    JTextField in  = new JTextField(6);","    JButton    btn = new JButton(\"计算\");","    JLabel     out = new JLabel(\"\");","    public SquareFrame() {","        setTitle(\"计算平方\");","        setLayout(new FlowLayout());","        add(in); add(btn); add(out);","        btn.addActionListener(this);      // 注册监听器","        setSize(340, 90);","        setDefaultCloseOperation(EXIT_ON_CLOSE);","        setVisible(true);","    }","    public void actionPerformed(ActionEvent e) {","        try {","            double x = Double.parseDouble(in.getText().trim());","            out.setText(x + \"的平方是：\" + (x * x));   // 5 → 5.0的平方是：25.0","        } catch (NumberFormatException ex) {","            out.setText(\"请输入数字！\");","        }","    }","    public static void main(String[] args) { new SquareFrame(); }","}"]},{"num":2,"q":"登录窗口（图 8-18，用户名 zhang / 密码 123456）","id":"u8-coding-2","unit":8,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["import javax.swing.*;","import java.awt.*;","import java.awt.event.*;","public class LoginFrame extends JFrame implements ActionListener {","    JTextField     user = new JTextField(\"zhang\", 10);","    JPasswordField pwd  = new JPasswordField(10);","    JButton        login = new JButton(\"登录\");","    JButton        exit  = new JButton(\"退出\");","    JLabel         msg   = new JLabel(\" \");","    public LoginFrame() {","        setTitle(\"登录窗口\");","        setLayout(new GridLayout(4, 1, 4, 4));","        JPanel p1 = new JPanel(new FlowLayout(FlowLayout.LEFT));","        p1.add(new JLabel(\"用户名\")); p1.add(user);","        JPanel p2 = new JPanel(new FlowLayout(FlowLayout.LEFT));","        p2.add(new JLabel(\"密　码\")); p2.add(pwd);","        JPanel p3 = new JPanel(new FlowLayout(FlowLayout.LEFT));","        p3.add(msg);","        JPanel p4 = new JPanel();","        p4.add(login); p4.add(exit);","        add(p1); add(p2); add(p3); add(p4);","        login.addActionListener(this);","        exit.addActionListener(this);","        pwd.addActionListener(this);     // 密码框里直接回车也能登录","        setSize(300, 170);","        setDefaultCloseOperation(EXIT_ON_CLOSE);","        setVisible(true);","    }","    public void actionPerformed(ActionEvent e) {","        if (e.getSource() == exit) { System.exit(0); return; }","        String u = user.getText().trim();","        String p = new String(pwd.getPassword());","        if (\"zhang\".equals(u) && \"123456\".equals(p)) {","            msg.setText(\"登录成功\");","        } else {","            msg.setText(\"用户名与密码不正确！\");","        }","    }","    public static void main(String[] args) { new LoginFrame(); }","}"]}]}]},{"title":"项目 9　JDBC 数据库编程（P207—208）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"在 JDBC 中，对数据的查询结果是使用（ ）来进行保存处理的。","id":"u9-fill-1","unit":9,"type":"fill","answer":"ResultSet（结果集）","expl":"ResultSet rs = stmt.executeQuery(sql); 用 rs.next() 逐行、rs.getXxx(列) 取值。","result":"","options":[],"code":[]},{"num":2,"q":"SQL 查询语句中（ ）子句后面跟着查询条件，用于在一个查询中进行行的选择。","id":"u9-fill-2","unit":9,"type":"fill","answer":"WHERE","expl":"SELECT * FROM 表 WHERE 条件；另有 GROUP BY、HAVING、ORDER BY。","result":"","options":[],"code":[]},{"num":3,"q":"常见的 JDBC 驱动程序有（ ）、（ ）、（ ）和（ ）。","id":"u9-fill-3","unit":9,"type":"fill","answer":"JDBC-ODBC 桥接驱动、本地 API 驱动（部分 Java 驱动）、网络协议驱动（纯 Java 中间件）、本地协议驱动（纯 Java 驱动）","expl":"教材按实现方式分四类；实际开发几乎都用第 4 类（如 MySQL Connector/J）。","result":"","options":[],"code":[]},{"num":4,"q":"JDBC 的主要任务是（ ）、（ ）、（ ）和（ ）。","id":"u9-fill-4","unit":9,"type":"fill","answer":"加载（注册）驱动程序、建立数据库连接、执行 SQL 语句、处理结果（并关闭连接）","expl":"与本项目小结一致：加载驱动 → 建连接 → 执行 SQL → 断开连接。也可答\"与数据库建立连接、发送 SQL 语句、处理结果、关闭连接\"。","result":"","options":[],"code":[]},{"num":5,"q":"使用 Statement 对象的（ ）方法执行查询的 SQL 语句，使用（ ）方法执行更新的 SQL 语句。","id":"u9-fill-5","unit":9,"type":"fill","answer":"executeQuery()、executeUpdate()","expl":"查询返回 ResultSet；增删改返回受影响行数（int）。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"用于执行 SQL 语句并得到执行结果的是（ ）接口。","id":"u9-choice-1","unit":9,"type":"choice","answer":"C","expl":"分工：Driver 提供驱动实现、DriverManager 管理驱动与建连接、Statement 执行 SQL、ResultSet 存结果。","result":"","options":["Driver","Collection","Statement","ResultSet"],"code":[]},{"num":2,"q":"负责管理 JDBC 驱动程序的是（ ）。","id":"u9-choice-2","unit":9,"type":"choice","answer":"C","expl":"DriverManager 是类（不是接口），负责注册/查找驱动、getConnection()。","result":"","options":["Driver","Collection","DriverManager","ResultSet"],"code":[]},{"num":3,"q":"调用（ ）方法可以实现对数据库的更新操作。","id":"u9-choice-3","unit":9,"type":"choice","answer":"B","expl":"executeUpdate() 用于 INSERT/UPDATE/DELETE/DDL；executeQuery() 只用于 SELECT；没有 executeDelete()。","result":"","options":["execute()","executeUpdate()","executeQuery()","executeDelete()"],"code":[]},{"num":4,"q":"使用 JDBC 连接 MySQL 8 数据库时，加载驱动程序的方法是（ ）。","id":"u9-choice-4","unit":9,"type":"choice","answer":"C","expl":"MySQL 8 的驱动类为 com.mysql.cj.jdbc.Driver（5.x 是 com.mysql.jdbc.Driver）；A 是 Access/ODBC，B 是 SQL Server，D 是 Oracle。","result":"","options":["Class.forName(\"sun.jdbc.odbc.JdbcOdbcDriver\");","Class.forName(\"com.microsoft.jdbc.sqlserver.SQLServerDriver\");","Class.forName(\"com.mysql.cj.jdbc.Driver\");","Class.forName(\"Oracle.jdbc.driver.OracleDriver\");"],"code":[]},{"num":5,"q":"在 Java 程序中使用 JDBC 访问数据库，需要导入（ ）包。","id":"u9-choice-5","unit":9,"type":"choice","answer":"A","expl":"Connection、Statement、ResultSet、DriverManager 等都在 java.sql。","result":"","options":["java.sql.*","java.util.*","javax.swing.*","java.awt.*"],"code":[]},{"num":6,"q":"在 JDBC 中，负责连接数据库的是（ ）接口。","id":"u9-choice-6","unit":9,"type":"choice","answer":"A","expl":"Connection conn = DriverManager.getConnection(url, user, pwd);。","result":"","options":["Connection","Statement","Result","PreparedStatement"],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"Connection 接口主要用于执行 SQL 语句并得到执行的结果","id":"u9-judge-1","unit":9,"type":"judge","answer":"错误","expl":"执行 SQL 是 Statement/PreparedStatement 的职责；Connection 只负责\"连接\"、事务控制与创建 Statement。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"调用 Statement 对象的 executeQuery() 方法可以实现对数据库的更新操作","id":"u9-judge-2","unit":9,"type":"judge","answer":"错误","expl":"executeQuery() 只能执行 SELECT，更新要用 executeUpdate()。","result":"","options":["正确","错误"],"code":[]},{"num":3,"q":"DriverManager 接口主要用于管理断开与数据库的连接","id":"u9-judge-3","unit":9,"type":"judge","answer":"错误","expl":"DriverManager 是类，负责管理驱动、创建连接；关闭连接是 Connection.close()。","result":"","options":["正确","错误"],"code":[]},{"num":4,"q":"ResultSet 接口主要用于保存查询到的数据结果集","id":"u9-judge-4","unit":9,"type":"judge","answer":"正确","expl":"ResultSet 以游标方式保存查询结果，next() 逐行遍历。","result":"","options":["正确","错误"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"简述 JDBC 主要的功能。","id":"u9-short-1","unit":9,"type":"short","answer":"① 为 Java 访问各种关系型数据库提供统一的编程接口，屏蔽不同数据库的差异（换库只需换驱动和 URL）；② 建立与数据库的连接、管理连接池与事务；③ 向数据库发送 SQL 语句（查询、更新、存储过程调用）；④ 接收并处理查询结果（ResultSet）；⑤ 支持元数据获取与批量处理。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"JDBC API 包含哪些常用的接口？","id":"u9-short-2","unit":9,"type":"short","answer":"Driver（驱动）、DriverManager（管理驱动与连接，类）、Connection（连接、事务）、Statement（执行静态 SQL）、PreparedStatement（预编译 SQL，可带参数、防注入）、CallableStatement（调用存储过程）、ResultSet（结果集）、ResultSetMetaData（结果集结构）。","expl":"","result":"","options":[],"code":[]},{"num":3,"q":"应用 JDBC 访问数据库需要哪些操作？","id":"u9-short-3","unit":9,"type":"short","answer":"答（五步）：① 加载并注册驱动：Class.forName(\"com.mysql.cj.jdbc.Driver\");；② 建立连接：Connection conn = DriverManager.getConnection(url, \"root\", \"密码\");；③ 创建执行对象：PreparedStatement ps = conn.prepareStatement(sql); 并设置参数；④ 执行 SQL：查询用 executeQuery() 得到 ResultSet，增删改用 executeUpdate()；⑤ 处理结果，并按 ResultSet → Statement → Connection 的逆序关闭资源（放 finally 或 try-with-resources）。","expl":"参考代码：Class.forName(...) → DriverManager.getConnection(url,user,pwd) → prepareStatement(sql)+setXxx 设参 → executeQuery()/executeUpdate() → rs.next() 取数据 → 逆序 close()。","result":"","code":["Class.forName(\"com.mysql.cj.jdbc.Driver\");","String url = \"jdbc:mysql://localhost:3306/school\";","try (Connection conn = DriverManager.getConnection(url, \"root\", \"123456\");","     PreparedStatement ps = conn.prepareStatement(\"select id,name from student where age>?\")) {","    ps.setInt(1, 18);","    try (ResultSet rs = ps.executeQuery()) {","        while (rs.next()) {","            System.out.println(rs.getInt(\"id\") + \" \" + rs.getString(\"name\"));","        }","    }","}"]}]}]},{"title":"项目 10　文件处理（P227—228）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"在 java.io 包中专门用来表示并存储文件的基本操作的类是（ ）。","id":"u10-fill-1","unit":10,"type":"fill","answer":"File 类","expl":"File 只描述文件/目录的路径与属性（存在性、长度、增删、列目录），不负责读写内容。","result":"","options":[],"code":[]},{"num":2,"q":"文件输入/输出字节流指的是（ ）类和（ ）类。","id":"u10-fill-2","unit":10,"type":"fill","answer":"FileInputStream、FileOutputStream","expl":"以字节（8 位）为单位读写，适合图片、音频等二进制文件。","result":"","options":[],"code":[]},{"num":3,"q":"字符输出流类都是（ ）抽象类的子类。","id":"u10-fill-3","unit":10,"type":"fill","answer":"Writer","expl":"字符流四大抽象类：Reader/Writer（字符）、InputStream/OutputStream（字节）。","result":"","options":[],"code":[]},{"num":4,"q":"对 Java 对象进行读、写的过程被称为（ ）。","id":"u10-fill-4","unit":10,"type":"fill","answer":"对象的序列化（写）/反序列化（读）","expl":"对象转字节序列写入流＝序列化；从流恢复对象＝反序列化；类须实现 Serializable。","result":"","options":[],"code":[]},{"num":5,"q":"FileInputStream 类是（ ）类的子类，FileOutputStream 类是（ ）类的子类。","id":"u10-fill-5","unit":10,"type":"fill","answer":"InputStream、OutputStream","expl":"字节流的继承链：InputStream → FileInputStream。","result":"","options":[],"code":[]},{"num":6,"q":"FileReader 类是（ ）类的子类，FileWriter 类是（ ）类的子类。","id":"u10-fill-6","unit":10,"type":"fill","answer":"InputStreamReader、OutputStreamWriter","expl":"注意：FileReader 不是直接继承 Reader，而是继承转换流 InputStreamReader（内部完成字节→字符解码）。","result":"","options":[],"code":[]},{"num":7,"q":"Java 语言中对文件进行随机访问是通过（ ）类来完成的。","id":"u10-fill-7","unit":10,"type":"fill","answer":"RandomAccessFile","expl":"用 seek(long pos) 定位、readXxx/writeXxx 读写，可\"读+写\"，可跳到任意位置。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"（ ）类用来创建磁盘文件的输入流对象，它提供了以字节方式顺序读取一个已经存在的文件数据的方法。","id":"u10-choice-1","unit":10,"type":"choice","answer":"A","expl":"关键词\"字节方式\"\"输入\"→ FileInputStream。","result":"","options":["FileInputStream","FileOutputStream","FileReader","FileWriter"],"code":[]},{"num":2,"q":"下列选项属于字符流的是（ ）。","id":"u10-choice-2","unit":10,"type":"choice","answer":"C","expl":"名字带 Reader/Writer 的是字符流；InputStreamReader 是字节→字符的转换流（属于字符流体系）。A、B、D 都是字节流。","result":"","options":["ByteArrayOutputStream","DataOutputStream","InputStreamReader","OutputStream"],"code":[]},{"num":3,"q":"下列 InputStream 类中，（ ）方法可以用于关闭流。","id":"u10-choice-3","unit":10,"type":"choice","answer":"B","expl":"close() 释放资源；skip(n) 跳过 n 字节；mark/reset 做标记与回退。","result":"","options":["skip()","close()","mark()","reset()"],"code":[]},{"num":4,"q":"在程序读入字符文件时，能够以该文件作为直接参数的类是（ ）。","id":"u10-choice-4","unit":10,"type":"choice","answer":"A","expl":"new FileReader(\"a.txt\") 可直接接文件名；BufferedReader 的构造参数是 Reader 对象，FileInputStream 面向字节，ObjectInputStream 参数是 InputStream。","result":"","options":["FileReader","BufferedReader","FileInputStream","ObjectInputStream"],"code":[]},{"num":5,"q":"要从文件 file.dat 中读出第 10 个字节到变量 c 中，下列方法（ ）合适。","id":"u10-choice-5","unit":10,"type":"choice","answer":"A","expl":"第 10 个字节前有 9 个字节，先 skip(9) 再 read()（返回 int，读不到返回 -1）。B 跳过头了；C 读到的是第 1 个字节；D 中 RandomAccessFile 的跳过方法叫 skipBytes()，写 skip(9) 编译不过。","result":"","options":["FileInputStream in=new FileInputStream(\"file.dat\"); in.skip(9); int c=in.read();","...(同上)... in.skip(10); int c=in.read();","...; int c=in.read();","RandomAccessFile in=new RandomAccessFile(\"file.dat\"); in.skip(9); int c=in.readByte();"],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"InputStream 类是一个具体的类，不需要其他类继承就可以直接使用","id":"u10-judge-1","unit":10,"type":"judge","answer":"错误","expl":"InputStream 是抽象类，只能使用其子类（FileInputStream、ByteArrayInputStream…）。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"File 类的 createNewFile() 方法既可以用于创建新文件，也可以用于创建文件夹","id":"u10-judge-2","unit":10,"type":"judge","answer":"错误","expl":"createNewFile() 只能建文件；建目录用 mkdir()（单级）或 mkdirs()（多级）。","result":"","options":["正确","错误"],"code":[]},{"num":3,"q":"FileInputStream 类是 InputStream 类的子类","id":"u10-judge-3","unit":10,"type":"judge","answer":"正确","expl":"继承链：InputStream → FileInputStream。","result":"","options":["正确","错误"],"code":[]},{"num":4,"q":"OutputStream 类是字符输出流类","id":"u10-judge-4","unit":10,"type":"judge","answer":"错误","expl":"OutputStream 是字节输出流的抽象基类，字符输出流的基类是 Writer。","result":"","options":["正确","错误"],"code":[]},{"num":5,"q":"FileReader 类是 InputStreamReader 类的子类","id":"u10-judge-5","unit":10,"type":"judge","answer":"正确","expl":"FileReader extends InputStreamReader extends Reader。","result":"","options":["正确","错误"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"什么是数据流？什么是输入/输出流？","id":"u10-short-1","unit":10,"type":"short","answer":"数据流是 Java 对 I/O 的抽象：把数据的读写看作\"有序流动的字节/字符序列\"，程序不必关心数据来自文件、内存还是网络。按方向分：输入流——数据从外部（文件、键盘、网络）流入程序，程序从中读数据；输出流——数据从程序流向外部目的地，程序向其写数据。按单位又分字节流与字符流。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"什么是字节流和字符流？它们对应的基础抽象类分别是什么？","id":"u10-short-2","unit":10,"type":"short","answer":"字节流以字节（8 位）为基本单位，处理一切二进制数据（图片、音频、对象），基础抽象类为 InputStream（输入）和 OutputStream（输出）；字符流以字符（16 位 Unicode）为单位，专用于文本，能自动处理字符编码，基础抽象类为 Reader 和 Writer。原则上：文本用字符流，二进制用字节流。","expl":"","result":"","options":[],"code":[]},{"num":3,"q":"简述 File 类常用的方法。","id":"u10-short-3","unit":10,"type":"short","answer":"判断类：exists()、isFile()、isDirectory()、canRead()、canWrite()；信息类：length()、getName()、getPath()、getAbsolutePath()、lastModified()；操作类：createNewFile()（建文件）、mkdir()/mkdirs()（建目录）、delete()（删文件或空目录）、renameTo()（改名/移动）；目录类：list()（返回 String[]）、listFiles()（返回 File[]）。","expl":"","result":"","options":[],"code":[]},{"num":4,"q":"简述文件的顺序访问与文件的随机访问。","id":"u10-short-4","unit":10,"type":"short","answer":"顺序访问：用文件流（FileInputStream/FileReader 等）从头到尾依次读写，读过的部分不能回退、不能跳到中间，适合顺序处理的日志、文本；随机访问：用 RandomAccessFile，通过 seek(long pos) 把文件指针移到任意位置再读写，getFilePointer() 获取当前位置，因此可以\"读—改—写\"同一条记录（如按学号定位修改），适合数据库式文件、二进制记录文件。RandomAccessFile 的模式 \"r\" 只读、\"rw\" 读写。","expl":"","result":"","options":[],"code":[]}]}]},{"title":"项目 11　Java 程序的多线程处理（P250—251）","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"（ ）是一段完成某个特定功能的代码，是程序中单个顺序的流控制。","id":"u11-fill-1","unit":11,"type":"fill","answer":"线程","expl":"线程是进程内的一个执行单元，是 CPU 调度的基本单位；同进程的线程共享内存。","result":"","options":[],"code":[]},{"num":2,"q":"线程的整个生命周期有 5 种状态：（ ）、（ ）、（ ）、（ ）、（ ）。","id":"u11-fill-2","unit":11,"type":"fill","answer":"新建（New）、就绪（Runnable）、运行（Running）、阻塞（Blocked）、死亡（Dead）","expl":"转换：new → start() → 就绪 → 获得 CPU → 运行 → 时间片用完/yeild → 就绪；遇 wait/sleep/IO → 阻塞 → 就绪；run 结束 → 死亡。","result":"","options":[],"code":[]},{"num":3,"q":"Java 多线程的两种实现方式：（ ）和（ ）。","id":"u11-fill-3","unit":11,"type":"fill","answer":"继承 Thread 类、实现 Runnable 接口","expl":"还有第三种：实现 Callable + FutureTask（可带返回值）。","result":"","options":[],"code":[]},{"num":4,"q":"（ ）是指将程序任务分成几个并行的子任务，由这些子任务并发执行，一起协作实现程序的功能。","id":"u11-fill-4","unit":11,"type":"fill","answer":"多线程（多线程编程）","expl":"目的：充分利用 CPU、提高响应速度与吞吐量。","result":"","options":[],"code":[]}]},{"type":"choice","name":"选择题","items":[{"num":1,"q":"以下（ ）不是线程的特点。","id":"u11-choice-1","unit":11,"type":"choice","answer":"D","expl":"线程共享所属进程的内存空间，只有栈和寄存器是私有的；\"独立的代码和数据空间\"是进程的特点。","result":"","options":["线程不能以一个文件名的方式独立存在于磁盘中","线程不能单独执行，只有在进程启动后才可启动","线程可以共享进程相同的内存（代码与数据）","线程有独立的代码和数据空间"],"code":[]},{"num":2,"q":"处于（ ）的线程，系统为这个线程分配了它所需的系统资源，安排其运行并调用线程运行方法。","id":"u11-choice-2","unit":11,"type":"choice","answer":"B","expl":"就绪＝已具备运行条件、等待 CPU；一旦分到 CPU 才进入运行状态。","result":"","options":["新建状态","就绪状态","运行状态","阻塞状态"],"code":[]},{"num":3,"q":"线程进入（ ）状态就占有了 CPU 的控制权。","id":"u11-choice-3","unit":11,"type":"choice","answer":"C","expl":"运行状态＝正在使用 CPU 执行 run()。","result":"","options":["新建状态","就绪状态","运行状态","阻塞状态"],"code":[]},{"num":4,"q":"处于运行状态中的线程由于某种原因，暂时放弃对 CPU 的使用权停止执行，此时进入（ ）。","id":"u11-choice-4","unit":11,"type":"choice","answer":"C","expl":"sleep、wait、等待 I/O、等待锁 → 阻塞；只有 yield() 是运行→就绪。","result":"","options":["新建状态","就绪状态","阻塞状态","死亡状态"],"code":[]},{"num":5,"q":"不同的线程分别占用对方需要的同步资源不放弃，都在等待对方放弃自己需要的同步资源，这种现象称为（ ）。","id":"u11-choice-5","unit":11,"type":"choice","answer":"A","expl":"死锁的四个必要条件：互斥、请求并保持、不可剥夺、循环等待。","result":"","options":["死锁","多线程处理","互反","同步"],"code":[]}]},{"type":"judge","name":"判断题","items":[{"num":1,"q":"Java 程序只支持控制台编程方式，不支持图形化编程方式","id":"u11-judge-1","unit":11,"type":"judge","answer":"错误","expl":"教材此处与项目 1 判断题①完全相同，属排版重复；答案同项目 1：Java 支持 AWT/Swing 图形界面。","result":"","options":["正确","错误"],"code":[]},{"num":2,"q":"Java 源程序的文件名应和定义的公共类名保持一致，包括字母大小写的匹配","id":"u11-judge-2","unit":11,"type":"judge","answer":"正确","expl":"同上，与项目 1 判断题②重复。","result":"","options":["正确","错误"],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"什么是多线程编程？","id":"u11-short-1","unit":11,"type":"short","answer":"多线程编程是让一个程序（进程）内部同时存在多个可并发执行的执行流（线程），它们共享进程的内存与资源，由操作系统调度分时占用 CPU，从而\"同时\"推进多项任务。好处：充分利用多核 CPU、提高程序吞吐量与交互响应速度（如界面不卡）；代价：需要处理共享数据的同步与互斥，否则会出现数据不一致甚至死锁。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"为什么我们调用 start() 方法时会执行 run() 方法，而不能直接调用 run() 方法？","id":"u11-short-2","unit":11,"type":"short","answer":"start() 是 Thread 的本地方法，它做两件事：① 让 JVM 创建并启动一个新线程；② 新线程启动后由 JVM 自动回调 run()。这样才是真正的并发。如果直接写 t.run()，那只是一次普通的方法调用，会在当前线程里顺序执行完，不会创建新线程，也就失去了多线程的意义。另外同一个线程对象只能 start() 一次，重复调用抛 IllegalThreadStateException。","expl":"","result":"","options":[],"code":[]}]}]},{"title":"项目 12　综合项目实战","sections":[{"type":"fill","name":"填空题","items":[{"num":1,"q":"中国象棋棋子共有 32 个，分为红、黑两组，每组（ ）个棋子，各分（ ）种。","id":"u12-fill-1","unit":12,"type":"fill","answer":"16；7","expl":"每组：帅/将 1、仕/士 2、相/象 2、车 2、马 2、炮 2、兵/卒 5，共 7 种 16 枚。","result":"","options":[],"code":[]},{"num":2,"q":"在中国象棋游戏项目中 SysManager 类的功能是（ ）。","id":"u12-fill-2","unit":12,"type":"fill","answer":"系统（游戏）总管理：管理棋盘与棋子、控制走子规则与轮次、判断胜负、协调各模块","expl":"相当于 MVC 中的\"控制层/服务层\"，把界面（视图）与规则（模型）连起来。","result":"","options":[],"code":[]}]},{"type":"short","name":"简答题","items":[{"num":1,"q":"简述中国象棋游戏的基本规则。","id":"u12-short-1","unit":12,"type":"short","answer":"① 棋盘：9 条竖线 × 10 条横线，中间\"楚河汉界\"，两端各有 3×3 的\"九宫\"；② 棋子：红黑各 16 枚、各 7 种；③ 走法：车走直线；马走\"日\"字（有\"蹩马腿\"限制）；炮走直线、吃子必须隔一个棋子（炮架）；相/象走\"田\"字（有\"塞象眼\"限制、不能过河）；仕/士在九宫内斜走一步；帅/将在九宫内直走一步；兵/卒未过河只能向前一步，过河后可左右；④ 限制：将帅不能在同一直线上直接照面（\"飞将\"违规）；⑤ 胜负：一方被\"将死\"（无法解将）或\"困毙\"（无合法着法）即负，也可认输/超时判负。","expl":"","result":"","options":[],"code":[]},{"num":2,"q":"简述 2048 游戏的基本规则。","id":"u12-short-2","unit":12,"type":"short","answer":"① 棋盘 4×4，开局随机放 2 个数字（2 或 4）；② 用方向键（或滑动）让所有数字块朝一个方向移动到底；③ 移动中相同数字相遇合并为它们的和，一次移动中每个块只合并一次；④ 每次有效移动后，在随机空位生成一个新的 2 或 4；⑤ 合并出 2048 即获胜；⑥ 棋盘填满且任何方向都无法移动/合并时游戏失败。","expl":"","result":"","options":[],"code":[]}]},{"type":"coding","name":"编程题","items":[{"num":1,"q":"为方便对图书馆书籍、读者资料、借还书等进行高效的管理，请为图书馆开发图书馆管理信息系统程序，以提高图书馆的管理效率。系统的功能包括书籍信息管理、读者信息管理、借阅管理和系统管理 4 个模块，系统的功能结构图如图 12-20 所示。","id":"u12-coding-1","unit":12,"type":"coding","answer":"参考代码见解析","expl":"","result":"","options":[],"code":["功能结构（对应图 12-20）：书籍管理｜读者管理｜借阅管理｜系统管理。","· 书籍管理：图书的添加、修改、删除、按书名/作者/ISBN 查询、库存与在架状态","· 读者管理：读者（借书证）登记、信息修改、注销、查询、可借数量控制","· 借阅管理：借书、还书、续借、超期计算与罚金、借阅记录查询","· 系统管理：管理员登录与权限、数据备份/恢复、参数设置（借期、可借册数）","数据表设计（MySQL）","create table book(","  id int primary key auto_increment,","  isbn varchar(20) unique,","  title varchar(100) not null,","  author varchar(50),","  press varchar(60),","  total int default 1,          -- 馆藏总数","  stock int default 1           -- 在架可借数",");","create table reader(","  id int primary key auto_increment,","  card_no varchar(20) unique,   -- 借书证号","  name varchar(30) not null,","  phone varchar(20),","  max_borrow int default 5,     -- 可借上限","  status int default 1          -- 1 正常 0 挂失/注销",");","create table borrow(","  id int primary key auto_increment,","  book_id int,","  reader_id int,","  borrow_date date,","  due_date date,","  return_date date,","  fine decimal(8,2) default 0,","  foreign key(book_id) references book(id),","  foreign key(reader_id) references reader(id)",");","核心代码骨架（Swing + JDBC，节选关键逻辑）","// 1. 实体类","class Book {","    int id; String isbn, title, author; int total, stock;","    // getter/setter/构造方法省略","}","// 2. 借书业务：先判断库存与读者可借数，再改库存、写借阅记录（同一事务）","boolean borrowBook(Connection conn, int bookId, int readerId) throws Exception {","    conn.setAutoCommit(false);                       // 开启事务","    try {","        // 库存 -1（带条件，防并发超借）","        try (PreparedStatement ps = conn.prepareStatement(","                \"update book set stock=stock-1 where id=? and stock>0\")) {","            ps.setInt(1, bookId);","            if (ps.executeUpdate() == 0) { conn.rollback(); return false; }","        }","        // 校验该读者当前在借数量未超上限","        try (PreparedStatement ps = conn.prepareStatement(","                \"select count(*) from borrow where reader_id=? and return_date is null\")) {","            ps.setInt(1, readerId);","            ResultSet rs = ps.executeQuery(); rs.next();","            if (rs.getInt(1) >= 5) { conn.rollback(); return false; }","        }","        // 写借阅记录，借期 30 天","        try (PreparedStatement ps = conn.prepareStatement(","                \"insert into borrow(book_id,reader_id,borrow_date,due_date) values(?,?,curdate(),date_add(curdate(),interval 30 day))\")) {","            ps.setInt(1, bookId); ps.setInt(2, readerId);","            ps.executeUpdate();","        }","        conn.commit();","        return true;","    } catch (Exception e) {","        conn.rollback();","        throw e;","    } finally {","        conn.setAutoCommit(true);","    }","}","// 3. 还书业务：写归还日期、恢复库存、按超期天数计罚金（0.2 元/天）","void returnBook(Connection conn, int borrowId) throws Exception {","    conn.setAutoCommit(false);","    try {","        int bookId; java.sql.Date due;","        try (PreparedStatement ps = conn.prepareStatement(","                \"select book_id,due_date from borrow where id=? and return_date is null\")) {","            ps.setInt(1, borrowId);","            ResultSet rs = ps.executeQuery();","            if (!rs.next()) throw new IllegalStateException(\"借阅记录不存在或已归还\");","            bookId = rs.getInt(\"book_id\"); due = rs.getDate(\"due_date\");","        }","        long days = (System.currentTimeMillis() - due.getTime()) / 86400000L;","        double fine = days > 0 ? days * 0.2 : 0;","        try (PreparedStatement ps = conn.prepareStatement(","                \"update borrow set return_date=curdate(), fine=? where id=?\")) {","            ps.setDouble(1, fine); ps.setInt(2, borrowId); ps.executeUpdate();","        }","        try (PreparedStatement ps = conn.prepareStatement(","                \"update book set stock=stock+1 where id=?\")) {","            ps.setInt(1, bookId); ps.executeUpdate();","        }","        conn.commit();","    } catch (Exception e) { conn.rollback(); throw e; }","    finally { conn.setAutoCommit(true); }","}","// 4. 界面主框架：菜单 + CardLayout 切换 4 个功能面板","class MainFrame extends JFrame {","    CardLayout card = new CardLayout();","    JPanel center = new JPanel(card);","    MainFrame() {","        setTitle(\"图书馆信息管理系统\");","        setSize(900, 600);","        setDefaultCloseOperation(EXIT_ON_CLOSE);","        JMenuBar bar = new JMenuBar();","        String[] names = {\"书籍管理\", \"读者管理\", \"借阅管理\", \"系统管理\"};","        for (String n : names) {","            JMenu m = new JMenu(n);","            JMenuItem item = new JMenuItem(\"打开\" + n);","            item.addActionListener(e -> card.show(center, n));  // 菜单切换面板","            m.add(item); bar.add(m);","            center.add(new JPanel(), n);                        // 实际项目放对应 JPanel","        }","        setJMenuBar(bar);","        add(center);","        setVisible(true);","    }","    public static void main(String[] args) { new MainFrame(); }","}","答题要点（笔试题这样写就能拿分）：① 画出功能结构图（4 模块）；② 列出实体类（Book、Reader、Borrow、Admin）及其属性；③ 说明借阅流程：查库存 → 校验读者 → 写记录 → 改库存 → 提交事务；④ 指出并发/事务处理（setAutoCommit(false) + 回滚）；⑤ 说明界面用 Swing 容器与布局管理器组织。"]}]}]}]};</script>
+<script>
+(function(){
+"use strict";
+var U = DATA.units, ITEMS = [], IDX = {};
+U.forEach(function(u,ui){
+  (u.sections||[]).forEach(function(s){
+    (s.items||[]).forEach(function(it){
+      var o = Object.assign({}, it, {utitle:u.title, sec:s.name, uidx:ui});
+      ITEMS.push(o); IDX[o.id] = o;
+    });
+  });
+});
+var TOTAL = ITEMS.length;
+var KEY = "jq_v1";
+var S = load();
+var Q = null;
+
+function load(){
+  var d = {res:{}, fav:{}, theme:"light", last:null};
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); d.res = o.res||{}; d.fav = o.fav||{}; d.theme = o.theme||"light"; d.last = o.last||null; }
+  } catch(e){}
+  return d;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function $(sel){ return document.querySelector(sel); }
+function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("on"); },1400); }
+function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme||"light"); }
+function stat(){
+  var done=0, right=0;
+  for (var id in S.res){ done++; if (S.res[id]===1) right++; }
+  return {done:done, right:right, wrong:done-right, rate: done? Math.round(right/done*100):0};
+}
+function wrongIds(){ return Object.keys(S.res).filter(function(id){ return S.res[id]===0; }); }
+function favIds(){ return Object.keys(S.fav); }
+function unitIds(i){ return U[i].sections.reduce(function(a,s){ return a.concat(s.items.map(function(it){ return it.id; })); }, []); }
+function unitDone(i){ var ids=unitIds(i), n=0; ids.forEach(function(id){ if (S.res[id]!==undefined) n++; }); return n; }
+function letters(n){ return "ABCD".slice(0,n).split(""); }
+function mins(ms){ var s=Math.round(ms/1000), m=Math.floor(s/60); s%=60; return m? m+" 分 "+s+" 秒" : s+" 秒"; }
+
+/* ---------- 首页 ---------- */
+function home(){
+  var st = stat();
+  var h = '<div class="hd">'
+    + '<div class="hd-row"><div><h1>Java 期末刷题</h1><p>12 个单元 · '+TOTAL+' 题 · 可离线 · 数据只存本机</p></div>'
+    + '<button class="tbtn" data-act="theme">'+(S.theme==="dark"?"☀️":"🌙")+'</button></div>'
+    + '<div class="stats"><div><b>'+st.done+'</b><span>已做 / '+TOTAL+'</span></div>'
+    + '<div><b>'+st.rate+'%</b><span>正确率</span></div><div><b>'+st.wrong+'</b><span>错题</span></div></div>'
+    + '<div class="bar"><i style="width:'+(st.done/TOTAL*100).toFixed(1)+'%"></i></div></div>';
+  h += '<main class="wrap">';
+  h += '<div class="grid2">';
+  if (S.last && S.last.ids && S.last.ids.length) {
+    h += '<button class="act primary" data-act="resume">继续练习<small>上次：'+esc(S.last.title||"")+' 第 '+(S.last.i+1)+' 题</small></button>';
+  } else {
+    h += '<button class="act primary" data-act="start-all">开始刷题<small>从第 1 题顺序开始</small></button>';
+  }
+  h += '<button class="act" data-act="start-random">随机 50 题<small>打乱顺序自测</small></button>';
+  h += '<button class="act" data-act="start-all">顺序刷全部<small>12 个单元按顺序</small></button>';
+  h += '<button class="act" data-act="start-wrong">错题本<small>'+st.wrong+' 道待复习</small></button>';
+  h += '</div>';
+  h += '<h2 class="sec-h">按单元练习（教材项目 1—12）</h2><div class="units">';
+  U.forEach(function(u,i){
+    var ids=unitIds(i), n=ids.length, dn=unitDone(i);
+    var chips = u.sections.map(function(s){ return s.name.replace("题","")+s.items.length; }).join(" · ");
+    h += '<button class="unit" data-act="unit" data-v="'+i+'">'
+      + '<div class="u-badge">'+(i+1)+'</div>'
+      + '<div class="u-main"><div class="u-title">'+esc(u.title)+'</div>'
+      + '<div class="u-sub">'+chips+' · 已做 '+dn+'/'+n+'</div>'
+      + '<div class="u-bar"><i style="width:'+(dn/n*100).toFixed(0)+'%"></i></div></div>'
+      + '<div class="chev">›</div></button>';
+  });
+  h += '</div>';
+  h += '<div class="grid2" style="margin-top:12px">'
+    + '<button class="act" data-act="fav-list">收藏夹<small>'+favIds().length+' 道题</small></button>'
+    + '<button class="act" data-act="reset">清空成绩<small>重新开始统计</small></button></div>';
+  h += '<div class="foot">题目来自《Java 语言程序设计与实现（微课版·第2版）》项目 1—12 课后习题<br>'
+    + '点右上角「添加到主屏幕」，可像 App 一样随时打开</div>';
+  h += '</main>';
+  render(h);
+}
+
+/* ---------- 练习 ---------- */
+function start(ids, title, mode, startIdx){
+  if (!ids || !ids.length) { toast("这里还没有题目"); return; }
+  Q = {ids:ids, i:startIdx||0, title:title, mode:mode, revealed:false, picked:null, t0:Date.now()};
+  S.last = {ids:ids, i:Q.i, title:title, mode:mode}; save();
+  quiz();
+}
+function current(){ return IDX[Q.ids[Q.i]]; }
+function quiz(){
+  var it = current(), n = Q.ids.length, st = stat();
+  var isObj = it.type==="choice" || it.type==="judge";
+  var done = S.res[it.id]!==undefined;
+  var revealed = Q.revealed || done;
+  var h = '<div class="q-hd"><button class="back" data-act="home">‹</button>'
+    + '<div class="q-prog"><b>'+(Q.i+1)+'</b> / '+n+'</div>'
+    + '<button class="star '+(S.fav[it.id]?"on":"")+'" data-act="fav">'+(S.fav[it.id]?"★":"☆")+'</button></div>'
+    + '<div class="q-bar"><i style="width:'+((Q.i+1)/n*100).toFixed(1)+'%"></i></div>';
+  h += '<main class="wrap" style="padding-bottom:16px">';
+  h += '<div class="tagrow"><span class="tag">'+esc(it.sec)+'</span><span class="tag ghost">'+esc(it.utitle.split("　")[0])+'</span></div>';
+  h += '<div class="q">'+fmtQ(it)+'</div>';
+  if (it.type === "analyse" && it.code && it.code.length) h += '<pre class="code">'+esc(it.code.join("\n"))+'</pre>';
+  if (isObj) {
+    var opts = it.options||[];
+    h += '<div class="opts">';
+    opts.forEach(function(o,k){
+      var cls = "opt", mark = "";
+      if (revealed) {
+        var isRight = (it.type==="choice") ? (letters(opts.length)[k]===it.answer) : (o===it.answer);
+        if (isRight) cls += " right";
+        else if (k===Q.picked) cls += " wrong";
+        else cls += " dim";
+      }
+      h += '<button class="'+cls+'" data-act="opt" data-v="'+k+'"><span class="lt">'+letters(opts.length)[k]+'</span><span class="tx">'+esc(o)+'</span></button>';
+    });
+    h += '</div>';
+    if (!revealed) h += '<div style="text-align:center;margin-top:14px"><button style="color:var(--sub);font-size:13px" data-act="peek">不会，直接看答案</button></div>';
+  } else {
+    if (!revealed) h += '<div style="margin-top:18px"><button class="bottom-primary" style="width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#2f6bff,#1d4ed8);color:#fff;font-weight:700" data-act="peek">查看参考答案</button></div>';
+  }
+  if (revealed) h += panel(it, isObj);
+  h += '</main>';
+  h += '<div class="bottom">'
+    + '<button data-act="prev"'+(Q.i===0?" disabled":"")+'>上一题</button>'
+    + '<button class="primary wide" data-act="next"'+(isObj && !revealed?" disabled":"")+'>'+(Q.i===n-1?"完成":"下一题")+'</button>'
+    + '<button data-act="sheet">答题卡</button></div>';
+  render(h);
+}
+function fmtQ(it){
+  var q = esc(it.q||"");
+  q = q.replace(/（\s*）/g, '（ <span class="blank"></span> ）');
+  return q;
+}
+function panel(it, isObj){
+  var ok = S.res[it.id]===1;
+  var h = '<div class="panel">';
+  if (isObj) {
+    h += '<h3>'+(ok?"回答正确":"回答错误")+'</h3>';
+    h += '<div class="ans'+(ok?"":" bad")+'">正确答案：'+esc(it.answer)+'</div>';
+  } else {
+    h += '<h3>参考答案</h3>';
+    if (it.type==="analyse" && it.result) h += '<div class="ans">运行结果：'+esc(it.result)+'</div>';
+    else if (it.type!=="coding") h += '<div class="expl" style="font-weight:600">'+esc(it.answer)+'</div>';
+    if (it.type==="coding") {
+      h += '<h3 style="margin-top:8px">参考代码</h3>';
+      if (it.code && it.code.length) h += '<pre class="code">'+esc(it.code.join("\n"))+'</pre>';
+    }
+  }
+  if (it.expl) h += '<h3 style="margin-top:10px">解析</h3><div class="expl">'+esc(it.expl)+'</div>';
+  if (S.res[it.id]===undefined) {
+    h += '<div class="self"><button class="ok" data-act="mark" data-v="1">答对了</button>'
+       + '<button class="no" data-act="mark" data-v="0">不会 / 答错</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function mark(v){
+  var it = current();
+  S.res[it.id] = v ? 1 : 0;
+  Q.revealed = true;
+  save(); Q.picked = Q.picked;
+  quiz();
+  if (v) toast("已记入：会");
+}
+function pick(k){
+  var it = current();
+  if (S.res[it.id]!==undefined) return;
+  var isObj = it.type==="choice" || it.type==="judge";
+  if (!isObj) return;
+  Q.picked = k;
+  var right = (it.type==="choice") ? (letters(it.options.length)[k]===it.answer) : (it.options[k]===it.answer);
+  S.res[it.id] = right?1:0;
+  Q.revealed = true;
+  save(); quiz();
+}
+function next(){
+  if (!Q) return;
+  if (Q.i >= Q.ids.length-1) { finish(); return; }
+  Q.i++; Q.revealed=false; Q.picked=null;
+  S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
+  quiz(); window.scrollTo(0,0);
+}
+function prev(){
+  if (!Q || Q.i===0) return;
+  Q.i--; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null;
+  S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
+  quiz(); window.scrollTo(0,0);
+}
+function finish(){
+  var n = Q.ids.length, right=0, wrong=0, blank=0;
+  Q.ids.forEach(function(id){ var v=S.res[id]; if(v===1) right++; else if(v===0) wrong++; else blank++; });
+  var rate = n? Math.round(right/(right+wrong||1)*100) : 0;
+  var used = Date.now() - Q.t0;
+  var h = '<div class="hd"><div class="hd-row"><div><h1>练习完成</h1><p>'+esc(Q.title||"")+'</p></div></div></div>';
+  h += '<main class="res" style="max-width:720px;margin:0 auto">'
+    + '<div class="ring" style="--p:'+(rate*3.6)+'deg"><b>'+rate+'%</b><span>正确率</span></div>'
+    + '<div class="res-grid"><div><b>'+right+'</b><span>答对</span></div><div><b>'+wrong+'</b><span>答错</span></div><div><b>'+blank+'</b><span>未做</span></div></div>'
+    + '<div style="color:var(--sub);font-size:13px">用时 '+mins(used)+' · 共 '+n+' 题</div>'
+    + '<div class="res-acts">';
+  var w = wrongIds();
+  if (w.length) h += '<button class="primary" data-act="redo-wrong">重做错题（'+w.length+'）</button>';
+  h += '<button data-act="again">再刷一遍</button><button data-act="home">返回首页</button></div></main>';
+  render(h);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 答题卡 ---------- */
+function sheet(){
+  if (!Q) return;
+  var done=0, right=0;
+  Q.ids.forEach(function(id){ if(S.res[id]!==undefined){ done++; if(S.res[id]===1) right++; } });
+  var h = '<div class="mask" data-act="close"></div><div class="sheet">'
+    + '<div class="sheet-hd">答题卡<span>已答 '+done+' / '+Q.ids.length+' · 答对 '+right+'</span></div><div class="grid">';
+  Q.ids.forEach(function(id,k){
+    var v=S.res[id], cls="gi";
+    if (v===1) cls+=" right"; else if (v===0) cls+=" wrong";
+    if (k===Q.i) cls+=" cur";
+    h += '<button class="'+cls+'" data-act="jump" data-v="'+k+'">'+(k+1)+'</button>';
+  });
+  h += '</div><div class="legend"><span><i style="background:var(--okbg);border:1px solid var(--okline)"></i>答对</span>'
+    + '<span><i style="background:var(--badbg);border:1px solid var(--badline)"></i>答错</span>'
+    + '<span><i style="background:var(--bg);border:1px solid var(--line)"></i>未做</span></div>'
+    + '<button style="width:100%;padding:13px;border-radius:13px;background:var(--bg);font-weight:700" data-act="finish">结束练习，看结果</button></div>';
+  var d=document.createElement("div"); d.id="sheetwrap"; d.innerHTML=h;
+  document.body.appendChild(d);
+}
+function closeSheet(){ var d=$("#sheetwrap"); if(d) d.remove(); }
+
+/* ---------- 列表 ---------- */
+function listView(ids, title, emptyMsg){
+  var h = '<div class="q-hd"><button class="back" data-act="home">‹</button><div class="q-prog"><b>'+esc(title)+'</b></div><span style="width:34px"></span></div>';
+  h += '<main class="wrap">';
+  if (!ids.length) { h += '<div class="empty">'+emptyMsg+'</div>'; }
+  ids.forEach(function(id,k){
+    var it=IDX[id], v=S.res[id];
+    h += '<button class="li" data-act="single" data-v="'+k+'">'
+      + '<span class="no">'+(k+1)+'</span><span class="txt">'+esc(it.q)+'</span>'
+      + '<span class="'+(v===1?"rt":(v===0?"rw":""))+'">'+(v===1?"对":(v===0?"错":"—"))+'</span></button>';
+  });
+  h += '<div style="margin-top:14px"><button class="act" style="width:100%;align-items:center;text-align:center" data-act="start-list">从头练习这一组（'+ids.length+' 题）</button></div>';
+  h += '</main>';
+  Q = {ids:ids, i:0, title:title, mode:"list", revealed:false, picked:null, t0:Date.now()};
+  render(h);
+}
+
+/* ---------- 渲染 ---------- */
+function render(html){
+  $("#app").innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.getAttribute("data-act"), v = el.getAttribute("data-v"), it;
+  switch(act){
+    case "theme":
+      S.theme = (S.theme==="dark") ? "light" : "dark"; save(); applyTheme(); home(); break;
+    case "home":
+      closeSheet(); S.last = Q ? {ids:Q.ids,i:Q.i,title:Q.title,mode:Q.mode} : S.last; save(); home(); break;
+    case "unit":
+      start(unitIds(+v), U[+v].title, "unit", 0); break;
+    case "start-all":
+      start(ITEMS.map(function(x){ return x.id; }), "全部 187 题", "all", 0); break;
+    case "start-random":
+      var ids = ITEMS.map(function(x){ return x.id; });
+      for (var i=ids.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
+      start(ids.slice(0,50), "随机 50 题", "random", 0); break;
+    case "start-wrong":
+      listView(wrongIds(), "错题本", "还没有错题，继续保持 👍"); break;
+    case "fav-list":
+      listView(favIds(), "收藏夹", "还没有收藏的题，练习时点右上角 ☆ 收藏"); break;
+    case "resume":
+      if (S.last && S.last.ids) start(S.last.ids, S.last.title||"继续练习", S.last.mode||"resume", S.last.i||0);
+      break;
+    case "reset":
+      if (confirm("确定清空所有答题记录、错题和收藏吗？")) { S = {res:{},fav:{},theme:S.theme,last:null}; save(); toast("已清空"); home(); }
+      break;
+    case "opt": pick(+v); break;
+    case "peek":
+      Q.revealed = true; Q.picked = Q.picked; quiz(); break;
+    case "mark": mark(+v); break;
+    case "next": next(); break;
+    case "prev": prev(); break;
+    case "sheet": sheet(); break;
+    case "close": closeSheet(); break;
+    case "jump":
+      Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; closeSheet(); quiz(); break;
+    case "finish": closeSheet(); finish(); break;
+    case "again":
+      if (Q && Q.ids) { Q.ids.forEach(function(id){ delete S.res[id]; }); save(); start(Q.ids, Q.title, Q.mode, 0); }
+      break;
+    case "redo-wrong":
+      var w = wrongIds(); if (!w.length) { toast("没有错题"); break; }
+      start(w, "错题重做", "wrong", 0); break;
+    case "single":
+      if (Q && Q.ids) { Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; quiz(); }
+      break;
+    case "start-list":
+      if (Q && Q.ids && Q.ids.length) start(Q.ids, Q.title, Q.mode, 0);
+      break;
+    case "fav":
+      if (!Q) break;
+      it = current();
+      if (S.fav[it.id]) delete S.fav[it.id]; else S.fav[it.id] = 1;
+      save(); quiz(); break;
+  }
+});
+
+function bootRoute(){
+  var h = (location.hash||"").replace("#","");
+  if (/^u\d+$/.test(h)) { var i = parseInt(h.slice(1),10)-1; if (U[i]) { start(unitIds(i), U[i].title, "unit", 0); return; } }
+  if (h === "all") { start(ITEMS.map(function(x){ return x.id; }), "全部 "+TOTAL+" 题", "all", 0); return; }
+  home();
+}
+applyTheme();
+bootRoute();
+})();
+</script>
+</body>
+</html>
