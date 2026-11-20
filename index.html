@@ -334,6 +334,7 @@ function fillUI(it, revealed){
   });
   h += "</div>";
   if (!revealed) h += '<div style="color:var(--sub);font-size:12.5px;margin-top:10px">填好后点下方「提交答案」自动判对错</div>';
+  else h += '<div style="margin-top:10px"><button style="color:var(--brand);font-size:13px" data-act="retry">重做这题</button></div>';
   return h;
 }
 function submitFill(){
@@ -506,6 +507,9 @@ document.addEventListener("click", function(e){
       Q.revealed = true; Q.picked = Q.picked; quiz(); break;
     case "mark": mark(+v); break;
     case "fill-submit": submitFill(); break;
+    case "retry":
+      if (Q) { it = current(); delete S.res[it.id]; Q.revealed = false; Q.fill = null; save(); quiz(); }
+      break;
     case "next": next(); break;
     case "prev": prev(); break;
     case "sheet": sheet(); break;
@@ -518,6 +522,7 @@ document.addEventListener("click", function(e){
       break;
     case "redo-wrong":
       var w = wrongIds(); if (!w.length) { toast("没有错题"); break; }
+      w.forEach(function (id) { delete S.res[id]; }); save();
       start(w, "错题重做", "wrong", 0); break;
     case "single":
       if (Q && Q.ids) { Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.fill=null; quiz(); }
