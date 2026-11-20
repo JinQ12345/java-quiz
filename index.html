@@ -87,6 +87,18 @@ html[data-theme="dark"] .code{background:#0a0e14;border:1px solid var(--line)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt.wrong .lt{background:var(--bad);color:#fff}
 .opt.dim{opacity:.55}
+/* 填空题输入 */
+.fills{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.fillrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.fillrow.ok{border-color:var(--ok);background:var(--okbg)}
+.fillrow.bad{border-color:var(--bad);background:var(--badbg)}
+.blank-no{font-size:12px;color:var(--sub);flex:0 0 auto;min-width:48px}
+.fillin{flex:1;min-width:0;border:0;background:transparent;font:16px/1.5 inherit;color:var(--text);outline:none;padding:2px 0}
+.fillin::placeholder{color:#b6bcc8}
+.fillin:disabled{color:var(--text);opacity:1;-webkit-text-fill-color:var(--text)}
+.mark{font-weight:800;font-size:16px}
+.fillrow.ok .mark{color:var(--ok)}
+.fillrow.bad .mark{color:var(--bad)}
 /* 解析 */
 .panel{margin-top:16px;background:var(--card);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);animation:in .2s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -268,6 +280,8 @@ function quiz(){
     });
     h += '</div>';
     if (!revealed) h += '<div style="text-align:center;margin-top:14px"><button style="color:var(--sub);font-size:13px" data-act="peek">不会，直接看答案</button></div>';
+  } else if (it.type === "fill") {
+    h += fillUI(it, revealed);
   } else {
     if (!revealed) h += '<div style="margin-top:18px"><button class="bottom-primary" style="width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#2f6bff,#1d4ed8);color:#fff;font-weight:700" data-act="peek">查看参考答案</button></div>';
   }
@@ -275,9 +289,66 @@ function quiz(){
   h += '</main>';
   h += '<div class="bottom">'
     + '<button data-act="prev"'+(Q.i===0?" disabled":"")+'>上一题</button>'
-    + '<button class="primary wide" data-act="next"'+(isObj && !revealed?" disabled":"")+'>'+(Q.i===n-1?"完成":"下一题")+'</button>'
+    + '<button class="primary wide" data-act="'+((it.type==="fill" && !revealed)?"fill-submit":"next")+'"'+(isObj && !revealed?" disabled":"")+'>'+((it.type==="fill" && !revealed)?"提交答案":(Q.i===n-1?"完成":"下一题"))+'</button>'
     + '<button data-act="sheet">答题卡</button></div>';
   render(h);
+}
+function fillParts(it){
+  var blanks = (it.q.match(/（\s*）/g) || []).length || 1;
+  var ans = (it.answer || "").trim();
+  if (blanks === 1) return [ans];
+  var tries = [/[、；;]/, /\s和\s|和/, /。/, /\//];
+  for (var i = 0; i < tries.length; i++) {
+    var parts = ans.split(tries[i]).map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+    if (parts.length === blanks) return parts;
+  }
+  return [ans];
+}
+function normAns(s){
+  return String(s || "").toLowerCase().replace(/\s+/g, "")
+    .replace(/（/g, "(").replace(/）/g, ")").replace(/，/g, ",").replace(/：/g, ":");
+}
+function matchAns(user, part, single){
+  var u = normAns(user), p = normAns(part);
+  if (!u) return false;
+  if (u === p) return true;
+  var prim = normAns(part.split(/[（(，,\/：:]/)[0]);
+  if (u === prim) return true;
+  if (p.indexOf(u) >= 0 && u.length >= 3) return true;
+  if (single && p.indexOf(u) >= 0 && u.length >= 2) return true;
+  return false;
+}
+function fillUI(it, revealed){
+  var parts = fillParts(it);
+  var st = Q.fill || (Q.fill = { vals: parts.map(function () { return ""; }), oks: null });
+  if (!st.vals || st.vals.length !== parts.length) st = Q.fill = { vals: parts.map(function () { return ""; }), oks: null };
+  var h = '<div class="fills">';
+  parts.forEach(function (p, i) {
+    var cls = "fillrow" + (st.oks ? (st.oks[i] ? " ok" : " bad") : "");
+    h += '<div class="' + cls + '">'
+      + '<span class="blank-no">第 ' + (i + 1) + ' 空</span>'
+      + '<input class="fillin" data-i="' + i + '" type="text" inputmode="text" autocomplete="off" spellcheck="false" '
+      + 'value="' + esc(st.vals[i] || "") + '" ' + (revealed ? "disabled" : "") + ' placeholder="在这里输入答案">'
+      + (st.oks ? '<span class="mark">' + (st.oks[i] ? "✓" : "✗") + "</span>" : "")
+      + "</div>";
+  });
+  h += "</div>";
+  if (!revealed) h += '<div style="color:var(--sub);font-size:12.5px;margin-top:10px">填好后点下方「提交答案」自动判对错</div>';
+  return h;
+}
+function submitFill(){
+  var it = current(), parts = fillParts(it);
+  var inputs = document.querySelectorAll(".fillin");
+  var vals = [], oks = [];
+  for (var i = 0; i < inputs.length; i++) vals.push(inputs[i].value.trim());
+  var single = parts.length === 1;
+  for (var j = 0; j < parts.length; j++) oks.push(matchAns(vals[j] || "", parts[j], single));
+  Q.fill = { vals: vals, oks: oks };
+  var allOk = oks.length > 0 && oks.every(function (x) { return x; });
+  S.res[it.id] = allOk ? 1 : 0;
+  Q.revealed = true;
+  save(); quiz();
+  toast(allOk ? "全部填对 👍" : "没全对，看下参考答案");
 }
 function fmtQ(it){
   var q = esc(it.q||"");
@@ -329,13 +400,13 @@ function pick(k){
 function next(){
   if (!Q) return;
   if (Q.i >= Q.ids.length-1) { finish(); return; }
-  Q.i++; Q.revealed=false; Q.picked=null;
+  Q.i++; Q.revealed=false; Q.picked=null; Q.fill=null;
   S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
   quiz(); window.scrollTo(0,0);
 }
 function prev(){
   if (!Q || Q.i===0) return;
-  Q.i--; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null;
+  Q.i--; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.fill=null;
   S.last = {ids:Q.ids, i:Q.i, title:Q.title, mode:Q.mode}; save();
   quiz(); window.scrollTo(0,0);
 }
@@ -434,12 +505,13 @@ document.addEventListener("click", function(e){
     case "peek":
       Q.revealed = true; Q.picked = Q.picked; quiz(); break;
     case "mark": mark(+v); break;
+    case "fill-submit": submitFill(); break;
     case "next": next(); break;
     case "prev": prev(); break;
     case "sheet": sheet(); break;
     case "close": closeSheet(); break;
     case "jump":
-      Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; closeSheet(); quiz(); break;
+      Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.fill=null; closeSheet(); quiz(); break;
     case "finish": closeSheet(); finish(); break;
     case "again":
       if (Q && Q.ids) { Q.ids.forEach(function(id){ delete S.res[id]; }); save(); start(Q.ids, Q.title, Q.mode, 0); }
@@ -448,7 +520,7 @@ document.addEventListener("click", function(e){
       var w = wrongIds(); if (!w.length) { toast("没有错题"); break; }
       start(w, "错题重做", "wrong", 0); break;
     case "single":
-      if (Q && Q.ids) { Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; quiz(); }
+      if (Q && Q.ids) { Q.i = +v; Q.revealed = S.res[Q.ids[Q.i]]!==undefined; Q.picked=null; Q.fill=null; quiz(); }
       break;
     case "start-list":
       if (Q && Q.ids && Q.ids.length) start(Q.ids, Q.title, Q.mode, 0);
